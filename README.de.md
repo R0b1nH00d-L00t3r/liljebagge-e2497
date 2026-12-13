@@ -303,6 +303,8 @@ Die Pads `CLK`, `DIO`, `RST` und `GND` entsprechen dem SWD-Signalsatz des EFR32M
 
 <p align="center"><a href="diagrams/esp32-cmsis-dap-openocd.svg"><img src="diagrams/esp32-cmsis-dap-openocd.svg" alt="Verdrahtung ESP32 CMSIS-DAP und OpenOCD" width="900"></a></p>
 
+**Stand des Debuggers:** Ein ESP32 wurde mit dieser Firmware beschrieben; OpenOCD (elaphureLink-Build v0.4.0, enthält `target/silabs/xg24.cfg`) verbindet sich per WLAN ohne usbip-Treiber mit ihm. Die Verbindung zum Thermostat ist **Not yet tested**. Details (Englisch): [docs/debug-interface.md](docs/debug-interface.md#probe-setup-in-use-verified-without-target).
+
 OpenOCD 0.12.0 (das aktuelle Release) unterstützt das Flash der Series 2 nicht. Der Hauptzweig (master) von OpenOCD hat im Januar/Februar 2026 Unterstützung für Silicon Labs Series 2 erhalten, einschließlich `tcl/target/silabs/xg24.cfg`; erforderlich ist daher ein selbst gebautes OpenOCD aus master. Simplicity Commander, das Herstellerwerkzeug zum Auslesen von Sicherheitsstatus und OTP-Konfiguration, arbeitet nur mit J-Link-Adaptern.
 
 ### Sicheres Vorgehen

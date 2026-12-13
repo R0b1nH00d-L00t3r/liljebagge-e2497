@@ -45,6 +45,26 @@ Diagrams: [swd-pinout.svg](../diagrams/swd-pinout.svg) · [jlink-connection.svg]
 | ESP32-S2 / ESP32-S3 with [esp-usb-bridge](https://github.com/espressif/esp-usb-bridge) | OpenOCD | USB CMSIS-DAP (bulk). SWD pins configurable via menuconfig. |
 | Any CMSIS-DAP probe | OpenOCD (master) / pyOCD | DAP-level access works with OpenOCD 0.12.0; Series 2 flash support only in master. |
 
+### Probe setup in use (verified without target)
+
+The project's probe is a classic ESP32 (ESP32-D0WDQ6) running [wireless-esp8266-dap](https://github.com/windowsair/wireless-esp8266-dap) v0.5.0, built with ESP-IDF v6.1 and the local Wi-Fi credentials. It connects to the host over Wi-Fi; the host uses the Windows build of [openocd-elaphurelink](https://github.com/windowsair/openocd-elaphurelink) v0.4.0 (OpenOCD `0.12.0+dev`), which talks to the probe directly and needs no usbip driver.
+
+| Check | Result |
+|---|---|
+| Probe reachable as `dap.local`, port 3240 | Yes |
+| OpenOCD connects to the probe (`interface/elaphurelink.cfg`) | Yes – "CMSIS-DAP: FW Version = 2.1.0", SWD and JTAG supported |
+| `target/silabs/xg24.cfg` in this OpenOCD build | Present, identical to upstream master; `series2.cfg` differs only in `-chain-position` vs. `-tap` |
+| Connection to the thermostat | **Not yet tested** |
+
+Probe-side check (no target connected):
+
+```
+openocd -f interface/elaphurelink.cfg -c "transport select swd" -c "adapter speed 1000" \
+        -c "init" -c "cmsis-dap info" -c "shutdown"
+```
+
+Notes: the prebuilt release firmware only joins the Wi-Fi networks `DAP` or `OTA` (password `12345678`); other networks require editing `main/wifi_configuration.h` and rebuilding. A firmware image built this way contains the Wi-Fi password in plain text – never publish it. The ESP32 has 3.3 V I/O; do not connect its 3V3 pin to the thermostat.
+
 ### OpenOCD status
 
 - Latest release: **0.12.0** (2023). Its `efm32` flash driver covers Series 0/1 only.
@@ -61,10 +81,10 @@ commander security status
 commander security readconfig
 ```
 
-OpenOCD with CMSIS-DAP (illustrative, untested on this device):
+OpenOCD with the ESP32 probe (illustrative, untested on this device; with a USB CMSIS-DAP probe use `interface/cmsis-dap.cfg` instead):
 
 ```
-openocd -f interface/cmsis-dap.cfg -c "transport select swd" -f target/silabs/xg24.cfg \
+openocd -f interface/elaphurelink.cfg -c "transport select swd" -f target/silabs/xg24.cfg \
         -c "adapter speed 500" -c "init" -c "dap info" \
         -c "silabs_s2_dci_read_se_status" -c "shutdown"
 ```

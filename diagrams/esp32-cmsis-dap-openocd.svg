@@ -18,17 +18,17 @@
   </defs>
   <rect width="980" height="600" fill="#ffffff"/>
   <text x="20" y="32" class="h">Alternative path - ESP32 running CMSIS-DAP firmware, controlled by OpenOCD</text>
-  <text x="20" y="54" class="s">ESP32 GPIO numbers from the windowsair/wireless-esp8266-dap README (plain ESP32 table). OpenOCD target file from upstream master. Not yet tested.</text>
+  <text x="20" y="54" class="s">ESP32 GPIO numbers from the wireless-esp8266-dap v0.5.0 release. Probe and host link verified; connection to the thermostat not yet tested.</text>
 
   <!-- host -->
   <rect x="20" y="80" width="280" height="300" rx="10" class="board"/>
   <text x="36" y="104" class="tb">Host PC</text>
   <rect x="36" y="118" width="248" height="58" rx="6" class="box"/>
-  <text x="48" y="140" class="tb">usbip client</text>
-  <text x="48" y="160" class="s">attaches the probe over Wi-Fi (USBIP)</text>
+  <text x="48" y="140" class="tb">elaphureLink backend</text>
+  <text x="48" y="160" class="s">direct Wi-Fi link, no usbip driver</text>
   <rect x="36" y="192" width="248" height="72" rx="6" class="box"/>
-  <text x="48" y="214" class="tb">OpenOCD (built from master)</text>
-  <text x="48" y="234" class="s">interface/cmsis-dap.cfg</text>
+  <text x="48" y="214" class="tb">OpenOCD (elaphureLink v0.4.0)</text>
+  <text x="48" y="234" class="s">interface/elaphurelink.cfg</text>
   <text x="48" y="252" class="s">target/silabs/xg24.cfg (added Jan 2026)</text>
   <rect x="36" y="280" width="248" height="84" rx="6" class="box"/>
   <text x="48" y="302" class="tb">Read-only first steps</text>
@@ -75,11 +75,11 @@
   <!-- command -->
   <rect x="20" y="400" width="940" height="110" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
   <text x="36" y="424" class="tb">Planned OpenOCD invocation (illustrative, untested on this device)</text>
-  <text x="36" y="448" class="m">openocd -f interface/cmsis-dap.cfg -c "transport select swd" -f target/silabs/xg24.cfg \</text>
+  <text x="36" y="448" class="m">openocd -f interface/elaphurelink.cfg -c "transport select swd" -f target/silabs/xg24.cfg \</text>
   <text x="36" y="466" class="m">        -c "adapter speed 500" -c "init" -c "dap info" -c "silabs_s2_dci_read_se_status" -c "shutdown"</text>
   <text x="36" y="494" class="s">xg24.cfg / series2.cfg also define silabs_s2_dci_device_erase and silabs_s2_dci_device_lock. Do not call them: they are destructive or irreversible.</text>
 
-  <text x="20" y="536" class="s">Wired alternative: espressif/esp-usb-bridge on ESP32-S2 / ESP32-S3 provides a USB CMSIS-DAP SWD probe (no USBIP needed).</text>
+  <text x="20" y="536" class="s">Alternatives: usbip + upstream OpenOCD master; or espressif/esp-usb-bridge on ESP32-S2 / ESP32-S3 as a wired USB CMSIS-DAP probe.</text>
   <text x="20" y="554" class="s">Target I/O voltage is unknown until measured; 2 x AA gives roughly 2.0 - 3.2 V depending on cell type and charge.</text>
   <path d="M640,582 L680,582" class="dash"/><text x="688" y="586" class="s">planned, not yet tested</text>
 </svg>

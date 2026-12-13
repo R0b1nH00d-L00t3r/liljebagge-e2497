@@ -2,6 +2,14 @@
 
 All notable changes to this documentation project are listed here.
 
+## [0.1.2] – 2026-12-13
+
+### Added
+- ESP32 SWD probe set up (wireless-esp8266-dap v0.5.0) and verified with OpenOCD elaphureLink v0.4.0 – without a target connected.
+
+### Changed
+- ESP32 diagram and debug notes now describe the elaphureLink connection (no usbip driver required).
+
 ## [0.1.1] – 2026-12-13
 
 ### Added
