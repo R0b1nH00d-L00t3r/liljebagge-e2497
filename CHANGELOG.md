@@ -2,6 +2,15 @@
 
 All notable changes to this documentation project are listed here.
 
+## [0.1.3] – 2026-12-13
+
+### Added
+- Measurement log (`docs/measurements.md`) with the first unpowered continuity checks: `GND` pad confirmed as battery minus; no shorts to GND on CLK, DIO, RST, VCC_MCU?, TX, RX.
+- New verification level **Measured**.
+
+### Changed
+- Test-point tables, roadmap status and annotated bottom-side photo updated with the measurement results.
+
 ## [0.1.2] – 2026-12-13
 
 ### Added

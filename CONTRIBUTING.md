@@ -8,7 +8,7 @@ Contributions are welcome: measurements, photographs of other samples and hardwa
 
 ### Ground rules
 
-1. **State the verification level** of every technical claim: *Visually confirmed*, *Datasheet verified*, *Hypothesis* or *Not yet tested* (see the [README](README.md#verification-levels)). Describe how you measured something (instrument, conditions).
+1. **State the verification level** of every technical claim: *Visually confirmed*, *Datasheet verified*, *Measured*, *Hypothesis* or *Not yet tested* (see the [README](README.md#verification-levels)). Describe how you measured something (instrument, conditions).
 2. **Cite sources.** Link original documents (manufacturer data sheets, application notes, source code). Do not add unverified claims as facts.
 3. **No destructive steps without a clear warning.** Do not propose mass erase, unlock or OTP-writing commands as part of a procedure.
 4. **Keep the two README languages equivalent.** If you change `README.md`, change `README.de.md` accordingly (or say in the pull request that a translation is still needed).
@@ -42,7 +42,7 @@ Beiträge sind willkommen: Messungen, Fotos weiterer Exemplare und Hardware-Revi
 
 ### Grundregeln
 
-1. **Verifikationsstufe angeben** für jede technische Aussage: *Visually confirmed*, *Datasheet verified*, *Hypothesis* oder *Not yet tested* (siehe [README.de.md](README.de.md#verifikationsstufen)). Messungen nachvollziehbar beschreiben (Messgerät, Bedingungen).
+1. **Verifikationsstufe angeben** für jede technische Aussage: *Visually confirmed*, *Datasheet verified*, *Measured*, *Hypothesis* oder *Not yet tested* (siehe [README.de.md](README.de.md#verifikationsstufen)). Messungen nachvollziehbar beschreiben (Messgerät, Bedingungen).
 2. **Quellen angeben.** Originaldokumente verlinken (Datenblätter, Application Notes, Quellcode). Keine ungeprüften Angaben als Tatsachen aufnehmen.
 3. **Keine destruktiven Schritte ohne deutliche Warnung.** Mass Erase, Unlock oder OTP-Schreibbefehle nicht als Teil einer Anleitung vorschlagen.
 4. **Beide README-Sprachfassungen gleichwertig halten.** Änderungen an `README.md` auch in `README.de.md` übernehmen (oder im Pull Request vermerken, dass die Übersetzung noch fehlt).

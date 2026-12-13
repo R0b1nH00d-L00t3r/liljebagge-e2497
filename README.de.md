@@ -18,7 +18,7 @@ Dies ist ein unabhängiges Forschungsprojekt. Es besteht keine Verbindung zu IKE
 > Das Öffnen des Geräts, das Anschließen von Debug-Hardware oder Änderungen an der Firmware können das Thermostat dauerhaft beschädigen und gerätespezifische Daten löschen. Ein fehlerhaftes Heizkörperthermostat kann Überhitzung, Frost- oder Wasserschäden verursachen. Lies den [Haftungsausschluss](#haftungsausschluss), bevor du einen Schritt aus diesem Repository nachvollziehst.
 
 > [!NOTE]
-> **Stand (13. Dezember 2026):** Das Gerät wurde zerstörungsfrei geöffnet, beide Platinen wurden fotografiert und dokumentiert. **Es wurden bisher keine elektrischen Messungen, keine SWD- oder UART-Verbindung, kein Firmware-Dump und keine alternative Firmware versucht.** Alle Signalzuordnungen beruhen auf Bestückungsdruck und Datenblättern.
+> **Stand (13. Dezember 2026):** Das Gerät wurde zerstörungsfrei geöffnet, beide Platinen wurden fotografiert und dokumentiert. Erste Durchgangsprüfungen im stromlosen Zustand sind erfolgt ([Messprotokoll](docs/measurements.md)); ein ESP32 als SWD-Debugger ist eingerichtet, aber noch nicht angeschlossen. **Es wurden bisher keine Spannungsmessung, keine SWD- oder UART-Verbindung zum Thermostat, kein Firmware-Dump und keine alternative Firmware versucht.** Signalzuordnungen beruhen auf Bestückungsdruck und Datenblättern.
 
 ## Verifikationsstufen
 
@@ -29,6 +29,7 @@ Jede technische Aussage in diesem Repository trägt eine dieser Kennzeichnungen.
 | **Visually confirmed** | Direkt auf den Originalfotos des untersuchten Exemplars sichtbar (Beschriftung, Bauteil, Steckverbinder). |
 | **Datasheet verified** | Aus einer sichtbaren Beschriftung abgeleitet und mit einem offiziellen Herstellerdokument bestätigt. |
 | **Hypothesis** | Plausible Deutung (z. B. aufgrund eines Bestückungsdrucks), noch nicht überprüft. |
+| **Measured** | Durch eine elektrische Messung am untersuchten Exemplar bestätigt; Messgerät und Bedingungen im [Messprotokoll](docs/measurements.md). |
 | **Not yet tested** | Erfordert eine elektrische Messung oder Verbindung, die noch nicht durchgeführt wurde. |
 
 ## Inhalt
@@ -53,7 +54,7 @@ Jede technische Aussage in diesem Repository trägt eine dieser Kennzeichnungen.
 - [Lizenz](#lizenz)
 - [Aufbau des Repositorys](#aufbau-des-repositorys)
 
-Detaillierte Notizen (Englisch): [Hardware](docs/hardware.md) · [Demontage](docs/teardown.md) · [Debug-Schnittstellen](docs/debug-interface.md) · [Firmware-Analyse](docs/firmware-analysis.md) · [Recherchenotizen und Verifikationsprotokoll](docs/research-notes.md)
+Detaillierte Notizen (Englisch): [Hardware](docs/hardware.md) · [Demontage](docs/teardown.md) · [Debug-Schnittstellen](docs/debug-interface.md) · [Firmware-Analyse](docs/firmware-analysis.md) · [Messprotokoll](docs/measurements.md) · [Recherchenotizen und Verifikationsprotokoll](docs/research-notes.md)
 
 ---
 
@@ -254,7 +255,7 @@ Die Gehäusebeschriftung wurde mit dem EFR32MG24-Datenblatt dekodiert (Rev. 1.2,
 
 ## 8. Identifizierte Testpunkte
 
-Alle folgenden Beschriftungen sind auf den Fotos **Visually confirmed**. Jede Funktionszuordnung ist eine **Hypothesis** und **Not yet tested**. Die Nummern beziehen sich auf Abb. 6b und Abb. 8a.
+Alle folgenden Beschriftungen sind auf den Fotos **Visually confirmed**. Funktionszuordnungen sind eine **Hypothesis**, sofern nicht als **Measured** gekennzeichnet. Die Nummern beziehen sich auf Abb. 6b und Abb. 8a.
 
 ### Hauptplatine `P-XTRV-A1 V2.0`, Unterseite
 
@@ -263,7 +264,7 @@ Alle folgenden Beschriftungen sind auf den Fotos **Visually confirmed**. Jede Fu
 | 1 | `CLK` | SWD-Takt (SWCLK, PA01) | Vierergruppe am Platinenrand mit DIO, TX, RX |
 | 2 | `DIO` | SWD-Daten (SWDIO, PA02) | |
 | 3 | `RST` | SoC-Reset (RESETn) | Einzelnes Pad nahe dem oberen Rand |
-| 4 | `GND` | Masse | Beschriftung teilweise lesbar |
+| 4 | `GND` | Masse – **Measured**: Durchgang zum Batterie-Minuskontakt (BA–) | Beschriftung teilweise lesbar |
 | 5 | `VCC_MCU` (?) | SoC-Versorgung, Kandidat für VTref | Beschriftung teilweise lesbar; Padzuordnung unsicher – zuerst messen |
 | 6 | `TX` | UART Senden (vom SoC) | Richtung nicht überprüft |
 | 7 | `RX` | UART Empfangen (zum SoC) | Richtung nicht überprüft |
@@ -276,6 +277,8 @@ Alle folgenden Beschriftungen sind auf den Fotos **Visually confirmed**. Jede Fu
 | 14 | `K1` | Unbekannt – möglicherweise Taster- oder Motor-Sensorleitung | |
 | 15 | unleserlich | Unbekannt | Neben dem weißen 2-poligen Bauteil |
 | 16 | `RF` | HF-Testpunkt | **Kein Debug-Pad. Nicht anschließen.** |
+
+**Measured (stromlos):** `CLK`, `DIO`, `RST`, `VCC_MCU?`, `TX` und `RX` haben keinen Durchgang zu `GND`. Ein direkter Kurzschluss gegen Masse ist damit ausgeschlossen, die Signale sind damit aber nicht identifiziert. Siehe [Messprotokoll](docs/measurements.md).
 
 ### Displayplatine `P-XTRV-A2 V2.0`
 
@@ -356,10 +359,10 @@ Einschränkungen: Ist Secure Boot mit einem IKEA-Schlüssel aktiv, startet unsig
 
 | # | Untersuchung | Status |
 |---|---|---|
-| 1 | Elektrische Verifikation der SWD-Testpunkte (Durchgang Pad ↔ SoC-Pin) | Geplant |
-| 2 | Messung der tatsächlichen Logikspannung (VCC_MCU, IOVDD, 3.3V-Pad) | Geplant |
+| 1 | Elektrische Verifikation der SWD-Testpunkte (Durchgang Pad ↔ SoC-Pin) | In Arbeit – GND bestätigt, keine Kurzschlüsse gegen GND |
+| 2 | Messung der tatsächlichen Logikspannung (VCC_MCU, IOVDD, 3.3V-Pad) | Als Nächstes |
 | 3 | Analyse der UART-Boot-Ausgaben | Geplant |
-| 4 | ESP32 als CMSIS-DAP-Debugger | Geplant |
+| 4 | ESP32 als CMSIS-DAP-Debugger | Debugger eingerichtet, ohne Zielgerät geprüft |
 | 5 | Verbindung mittels OpenOCD (Build aus master, `target/silabs/xg24.cfg`) | Geplant |
 | 6 | Identifikation des Debug-Port-Status (DAP-IDCODE, AP-Zugriff) | Geplant |
 | 7 | Untersuchung der Secure-Boot-Konfiguration (nur lesend) | Geplant |

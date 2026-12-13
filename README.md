@@ -18,7 +18,7 @@ This is an independent research project. It is not affiliated with, endorsed by 
 > Opening the device, attaching debug hardware or changing firmware can permanently damage the thermostat and erase device-specific data. A faulty radiator thermostat can cause overheating, frost or water damage. Read the [disclaimer](#disclaimer) before you follow any step in this repository.
 
 > [!NOTE]
-> **Current state (13 December 2026):** The device has been opened non-destructively and both circuit boards have been photographed and documented. **No electrical measurement, no SWD or UART connection, no firmware dump and no alternative firmware has been attempted yet.** All signal assignments below are derived from silkscreen labels and data sheets.
+> **Current state (13 December 2026):** The device has been opened non-destructively and both circuit boards have been photographed and documented. First unpowered continuity checks have been made ([measurement log](docs/measurements.md)); an ESP32 SWD probe has been set up but not yet connected. **No voltage measurement, no SWD or UART connection to the thermostat, no firmware dump and no alternative firmware has been attempted yet.** Signal assignments are derived from silkscreen labels and data sheets.
 
 ## Verification levels
 
@@ -29,6 +29,7 @@ Every technical statement in this repository carries one of these labels:
 | **Visually confirmed** | Directly visible in the original photographs of the examined sample (marking, label, component, connector). |
 | **Datasheet verified** | Derived from a visible marking and confirmed against an official manufacturer document. |
 | **Hypothesis** | Plausible interpretation (for example from a silkscreen label), not yet verified. |
+| **Measured** | Confirmed by an electrical measurement on the examined sample; instrument and conditions in the [measurement log](docs/measurements.md). |
 | **Not yet tested** | Requires an electrical measurement or a connection that has not been carried out. |
 
 ## Contents
@@ -53,7 +54,7 @@ Every technical statement in this repository carries one of these labels:
 - [Licence](#licence)
 - [Repository layout](#repository-layout)
 
-Detailed notes: [hardware](docs/hardware.md) · [teardown](docs/teardown.md) · [debug interfaces](docs/debug-interface.md) · [firmware analysis](docs/firmware-analysis.md) · [research notes and verification log](docs/research-notes.md)
+Detailed notes: [hardware](docs/hardware.md) · [teardown](docs/teardown.md) · [debug interfaces](docs/debug-interface.md) · [firmware analysis](docs/firmware-analysis.md) · [measurement log](docs/measurements.md) · [research notes and verification log](docs/research-notes.md)
 
 ---
 
@@ -254,7 +255,7 @@ The package marking was decoded with the EFR32MG24 data sheet (Rev. 1.2, section
 
 ## 8. Identified test points
 
-All labels below are **Visually confirmed** from the photographs. Every function assignment is a **Hypothesis** and **Not yet tested**. Numbers refer to Fig. 6b and Fig. 8a.
+All labels below are **Visually confirmed** from the photographs. Function assignments are a **Hypothesis** unless marked **Measured**. Numbers refer to Fig. 6b and Fig. 8a.
 
 ### Main PCB `P-XTRV-A1 V2.0`, bottom side
 
@@ -263,7 +264,7 @@ All labels below are **Visually confirmed** from the photographs. Every function
 | 1 | `CLK` | SWD clock (SWCLK, PA01) | Group of four pads at the board edge with DIO, TX, RX |
 | 2 | `DIO` | SWD data (SWDIO, PA02) | |
 | 3 | `RST` | SoC reset (RESETn) | Separate pad near the top edge |
-| 4 | `GND` | Ground | Label partly legible |
+| 4 | `GND` | Ground – **Measured**: continuity to battery minus (BA–) | Label partly legible |
 | 5 | `VCC_MCU` (?) | SoC supply, VTref candidate | Label partly legible; pad assignment uncertain – measure first |
 | 6 | `TX` | UART transmit (from SoC) | Direction not verified |
 | 7 | `RX` | UART receive (to SoC) | Direction not verified |
@@ -276,6 +277,8 @@ All labels below are **Visually confirmed** from the photographs. Every function
 | 14 | `K1` | Unknown – possibly a button or motor sense line | |
 | 15 | illegible | Unknown | Next to the white 2-pin part |
 | 16 | `RF` | RF test point | **Not a debug pad. Do not connect.** |
+
+**Measured (unpowered):** `CLK`, `DIO`, `RST`, `VCC_MCU?`, `TX` and `RX` show no continuity to `GND`. This rules out a hard short to ground but does not identify the signals. See the [measurement log](docs/measurements.md).
 
 ### Display PCB `P-XTRV-A2 V2.0`
 
@@ -356,10 +359,10 @@ Constraints: if secure boot is enabled with IKEA's key, unsigned firmware will n
 
 | # | Investigation | Status |
 |---|---|---|
-| 1 | Electrical verification of the SWD test pads (continuity pad ↔ SoC pin) | Planned |
-| 2 | Measurement of the actual logic voltage (VCC_MCU, IOVDD, 3.3V pad) | Planned |
+| 1 | Electrical verification of the SWD test pads (continuity pad ↔ SoC pin) | In progress – GND confirmed, no shorts to GND |
+| 2 | Measurement of the actual logic voltage (VCC_MCU, IOVDD, 3.3V pad) | Next |
 | 3 | Analysis of UART boot output | Planned |
-| 4 | ESP32 as CMSIS-DAP debugger | Planned |
+| 4 | ESP32 as CMSIS-DAP debugger | Probe set up and verified without target |
 | 5 | Connection with OpenOCD (master build, `target/silabs/xg24.cfg`) | Planned |
 | 6 | Identification of the debug-port state (DAP IDCODE, AP access) | Planned |
 | 7 | Investigation of the secure-boot configuration (read-only) | Planned |

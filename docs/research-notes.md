@@ -33,7 +33,9 @@ Status as of 13 December 2026.
 | PA01/PA02/PA03 = SWCLK/SWDIO/SWV, RESETn pin 13 | Datasheet verified | Data sheet Table 6.1, Table 6.5 |
 | U2 marking `SM16020T` | Visually confirmed | `08-display-pcb-sm16020t-detail.jpg` |
 | Test pad labels CLK, DIO, RST, TX, RX, I2C-SDA, I2C-SCL, BAT+, BAT-, Power_EN, K1, K2, RF | Visually confirmed | `06-main-pcb-bottom-test-points.jpg` |
-| CLK/DIO/RST = SWD | Hypothesis | Labels + data sheet; continuity not yet tested |
+| `GND` pad connected to battery minus | Measured | Continuity test, [measurement log](measurements.md) M1 |
+| CLK, DIO, RST, VCC_MCU?, TX, RX not shorted to GND | Measured | Continuity test, [measurement log](measurements.md) M2 |
+| CLK/DIO/RST = SWD | Hypothesis | Labels + data sheet; continuity pad ↔ SoC pin not yet tested |
 | TX/RX = UART | Hypothesis | Labels; not yet tested |
 | M1 = valve motor | Hypothesis | Two-wire cable into the drive unit |
 | L1/U1 = boost converter | Hypothesis | Component types |
