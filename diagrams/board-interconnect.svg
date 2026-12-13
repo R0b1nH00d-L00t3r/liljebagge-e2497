@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Main PCB to display PCB interconnect (preliminary)</title>
+  <style>
+    .t  { font-size: 14px; fill: #1f2328; }
+    .tb { font-size: 14px; font-weight: 600; fill: #1f2328; }
+    .s  { font-size: 12px; fill: #57606a; }
+    .h  { font-size: 18px; font-weight: 600; fill: #1f2328; }
+    .board { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.5; }
+    .pad  { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+    .conn { fill: #ffffff; stroke: #24292f; stroke-width: 2; }
+    .dash { stroke: #9a6700; stroke-width: 2; fill: none; stroke-dasharray: 7 5; }
+    .wire { stroke: #8c959f; stroke-width: 3; fill: none; }
+  </style>
+  <rect width="980" height="520" fill="#ffffff"/>
+  <text x="20" y="32" class="h">Main PCB to display PCB - 6-conductor ribbon cable</text>
+  <text x="20" y="54" class="s">Connector type and conductor count are visually confirmed. The pin order and every net assignment below are unconfirmed.</text>
+
+  <rect x="20" y="76" width="330" height="360" rx="10" class="board"/>
+  <text x="36" y="100" class="tb">Main PCB  P-XTRV-A1 V2.0</text>
+  <rect x="630" y="76" width="330" height="360" rx="10" class="board"/>
+  <text x="646" y="100" class="tb">Display PCB  P-XTRV-A2 V2.0</text>
+
+  <!-- CON1 -->
+  <rect x="270" y="130" width="60" height="252" rx="4" class="conn"/>
+  <text x="300" y="122" class="tb" text-anchor="middle">CON1</text>
+  <!-- CON2 -->
+  <rect x="650" y="130" width="60" height="252" rx="4" class="conn"/>
+  <text x="680" y="122" class="tb" text-anchor="middle">CON2</text>
+
+  <!-- FFC conductors -->
+  <g>
+    <path d="M330,160 L650,160" class="wire"/>
+    <path d="M330,202 L650,202" class="wire"/>
+    <path d="M330,244 L650,244" class="wire"/>
+    <path d="M330,286 L650,286" class="wire"/>
+    <path d="M330,328 L650,328" class="wire"/>
+    <path d="M330,370 L650,370" class="wire"/>
+  </g>
+  <g class="s" text-anchor="middle">
+    <text x="490" y="152">conductor ?</text>
+    <text x="490" y="194">conductor ?</text>
+    <text x="490" y="236">conductor ?</text>
+    <text x="490" y="278">conductor ?</text>
+    <text x="490" y="320">conductor ?</text>
+    <text x="490" y="362">conductor ?</text>
+  </g>
+
+  <!-- main side pads -->
+  <text x="36" y="132" class="s">Labelled test pads on the main PCB</text>
+  <g>
+    <rect x="36" y="146" width="150" height="28" rx="14" class="pad"/><text x="52" y="165" class="t">I2C-SDA</text>
+    <rect x="36" y="188" width="150" height="28" rx="14" class="pad"/><text x="52" y="207" class="t">I2C-SCL</text>
+    <rect x="36" y="230" width="150" height="28" rx="14" class="pad"/><text x="52" y="249" class="t">Power_EN</text>
+    <rect x="36" y="272" width="150" height="28" rx="14" class="pad"/><text x="52" y="291" class="t">GND</text>
+    <rect x="36" y="314" width="150" height="28" rx="14" class="pad"/><text x="52" y="333" class="t">VCC_MCU? / supply</text>
+    <rect x="36" y="356" width="150" height="28" rx="14" class="pad"/><text x="52" y="375" class="t">unknown</text>
+  </g>
+  <path d="M186,160 L270,160" class="dash"/>
+  <path d="M186,202 L270,202" class="dash"/>
+  <path d="M186,244 L270,244" class="dash"/>
+  <path d="M186,286 L270,286" class="dash"/>
+  <path d="M186,328 L270,328" class="dash"/>
+  <path d="M186,370 L270,370" class="dash"/>
+
+  <!-- display side pads -->
+  <text x="774" y="132" class="s">Labelled pads on the display PCB</text>
+  <g>
+    <rect x="794" y="146" width="150" height="28" rx="14" class="pad"/><text x="810" y="165" class="t">I2C_SDA</text>
+    <rect x="794" y="188" width="150" height="28" rx="14" class="pad"/><text x="810" y="207" class="t">I2C_SCL</text>
+    <rect x="794" y="230" width="150" height="28" rx="14" class="pad"/><text x="810" y="249" class="t">pad under ribbon</text>
+    <rect x="794" y="272" width="150" height="28" rx="14" class="pad"/><text x="810" y="291" class="t">GND</text>
+    <rect x="794" y="314" width="150" height="28" rx="14" class="pad"/><text x="810" y="333" class="t">3.3V</text>
+    <rect x="794" y="356" width="150" height="28" rx="14" class="pad"/><text x="810" y="375" class="t">unknown</text>
+  </g>
+  <path d="M710,160 L794,160" class="dash"/>
+  <path d="M710,202 L794,202" class="dash"/>
+  <path d="M710,244 L794,244" class="dash"/>
+  <path d="M710,286 L794,286" class="dash"/>
+  <path d="M710,328 L794,328" class="dash"/>
+  <path d="M710,370 L794,370" class="dash"/>
+
+  <text x="20" y="466" class="s">Rows are grouped by matching silkscreen names only; their vertical order does not represent connector pin numbers.</text>
+  <text x="20" y="484" class="s">Bus naming conflict: the PCBs label the lines I2C, while the SM16020T maker page describes a "quasi-SPI (two-wire)" interface.</text>
+  <text x="20" y="502" class="s">Next step: continuity test CON1 pin n to CON2 pin n and to each pad, with batteries removed.</text>
+  <path d="M760,446 L800,446" class="dash"/><text x="808" y="450" class="s">assumed, not yet tested</text>
+</svg>

@@ -1,0 +1,34 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Raw camera files and unredacted working copies – never commit
+*.heic
+*.HEIC
+*.dng
+*.raw
+images/_raw/
+images/_unredacted/
+
+# Firmware dumps and device data – contain device-specific credentials
+*.bin
+*.hex
+*.s37
+*.gbl
+*.ota
+dumps/
+backups/
+
+# Logic analyser captures can be large; attach to issues or releases instead
+*.sr
+*.sal
+*.logicdata
+
+# Python / tooling
+__pycache__/
+*.pyc
+.venv/

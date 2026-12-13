@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" width="980" height="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Alternative SWD path: ESP32 as CMSIS-DAP probe with OpenOCD (not yet tested)</title>
+  <style>
+    .t  { font-size: 14px; fill: #1f2328; }
+    .tb { font-size: 14px; font-weight: 600; fill: #1f2328; }
+    .s  { font-size: 12px; fill: #57606a; }
+    .m  { font-size: 12px; fill: #1f2328; font-family: Consolas, Menlo, monospace; }
+    .h  { font-size: 18px; font-weight: 600; fill: #1f2328; }
+    .board { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.5; }
+    .box  { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+    .hyp  { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .pad  { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+    .solid { stroke: #24292f; stroke-width: 2; fill: none; }
+    .dash { stroke: #9a6700; stroke-width: 2; fill: none; stroke-dasharray: 7 5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
+  </defs>
+  <rect width="980" height="600" fill="#ffffff"/>
+  <text x="20" y="32" class="h">Alternative path - ESP32 running CMSIS-DAP firmware, controlled by OpenOCD</text>
+  <text x="20" y="54" class="s">ESP32 GPIO numbers from the windowsair/wireless-esp8266-dap README (plain ESP32 table). OpenOCD target file from upstream master. Not yet tested.</text>
+
+  <!-- host -->
+  <rect x="20" y="80" width="280" height="300" rx="10" class="board"/>
+  <text x="36" y="104" class="tb">Host PC</text>
+  <rect x="36" y="118" width="248" height="58" rx="6" class="box"/>
+  <text x="48" y="140" class="tb">usbip client</text>
+  <text x="48" y="160" class="s">attaches the probe over Wi-Fi (USBIP)</text>
+  <rect x="36" y="192" width="248" height="72" rx="6" class="box"/>
+  <text x="48" y="214" class="tb">OpenOCD (built from master)</text>
+  <text x="48" y="234" class="s">interface/cmsis-dap.cfg</text>
+  <text x="48" y="252" class="s">target/silabs/xg24.cfg (added Jan 2026)</text>
+  <rect x="36" y="280" width="248" height="84" rx="6" class="box"/>
+  <text x="48" y="302" class="tb">Read-only first steps</text>
+  <text x="48" y="322" class="s">DAP / AP identification</text>
+  <text x="48" y="338" class="s">DCI: Secure Engine status read</text>
+  <text x="48" y="354" class="s">no erase, no unlock, no write</text>
+
+  <!-- esp32 -->
+  <rect x="350" y="80" width="250" height="300" rx="10" class="board"/>
+  <text x="366" y="104" class="tb">ESP32 dev board</text>
+  <text x="366" y="122" class="s">firmware: wireless-esp8266-dap (MIT)</text>
+  <rect x="366" y="140" width="218" height="34" rx="4" class="box"/><text x="378" y="162" class="t">GPIO14  SWCLK</text>
+  <rect x="366" y="186" width="218" height="34" rx="4" class="box"/><text x="378" y="208" class="t">GPIO13  SWDIO</text>
+  <rect x="366" y="232" width="218" height="34" rx="4" class="box"/><text x="378" y="254" class="t">GPIO26  nRESET</text>
+  <rect x="366" y="278" width="218" height="34" rx="4" class="box"/><text x="378" y="300" class="t">GND</text>
+  <text x="366" y="340" class="s">3.3 V logic. Do not connect ESP32 3V3</text>
+  <text x="366" y="356" class="s">to the thermostat supply.</text>
+
+  <!-- level -->
+  <rect x="630" y="140" width="80" height="172" rx="6" class="hyp"/>
+  <text x="670" y="206" class="tb" text-anchor="middle">Level</text>
+  <text x="670" y="224" class="tb" text-anchor="middle">shifter</text>
+  <text x="670" y="244" class="s" text-anchor="middle">only if</text>
+  <text x="670" y="260" class="s" text-anchor="middle">target I/O</text>
+  <text x="670" y="276" class="s" text-anchor="middle">differs</text>
+
+  <!-- target -->
+  <rect x="740" y="80" width="220" height="300" rx="10" class="board"/>
+  <text x="756" y="104" class="tb">Thermostat main PCB</text>
+  <rect x="756" y="140" width="188" height="34" rx="17" class="pad"/><text x="776" y="162" class="t">CLK</text>
+  <rect x="756" y="186" width="188" height="34" rx="17" class="pad"/><text x="776" y="208" class="t">DIO</text>
+  <rect x="756" y="232" width="188" height="34" rx="17" class="pad"/><text x="776" y="254" class="t">RST</text>
+  <rect x="756" y="278" width="188" height="34" rx="17" class="pad"/><text x="776" y="300" class="t">GND</text>
+  <text x="756" y="340" class="s">powered by its own batteries</text>
+
+  <!-- links -->
+  <path d="M300,150 C330,150 330,150 350,150" class="solid" marker-end="url(#a)"/>
+  <text x="304" y="140" class="s">Wi-Fi</text>
+  <path d="M584,157 L630,157 M710,157 L756,157" class="dash"/>
+  <path d="M584,203 L630,203 M710,203 L756,203" class="dash"/>
+  <path d="M584,249 L630,249 M710,249 L756,249" class="dash"/>
+  <path d="M584,295 L756,295" class="dash"/>
+
+  <!-- command -->
+  <rect x="20" y="400" width="940" height="110" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="36" y="424" class="tb">Planned OpenOCD invocation (illustrative, untested on this device)</text>
+  <text x="36" y="448" class="m">openocd -f interface/cmsis-dap.cfg -c "transport select swd" -f target/silabs/xg24.cfg \</text>
+  <text x="36" y="466" class="m">        -c "adapter speed 500" -c "init" -c "dap info" -c "silabs_s2_dci_read_se_status" -c "shutdown"</text>
+  <text x="36" y="494" class="s">xg24.cfg / series2.cfg also define silabs_s2_dci_device_erase and silabs_s2_dci_device_lock. Do not call them: they are destructive or irreversible.</text>
+
+  <text x="20" y="536" class="s">Wired alternative: espressif/esp-usb-bridge on ESP32-S2 / ESP32-S3 provides a USB CMSIS-DAP SWD probe (no USBIP needed).</text>
+  <text x="20" y="554" class="s">Target I/O voltage is unknown until measured; 2 x AA gives roughly 2.0 - 3.2 V depending on cell type and charge.</text>
+  <path d="M640,582 L680,582" class="dash"/><text x="688" y="586" class="s">planned, not yet tested</text>
+</svg>

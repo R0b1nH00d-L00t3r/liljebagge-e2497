@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Planned J-Link SWD connection (not yet tested)</title>
+  <style>
+    .t  { font-size: 14px; fill: #1f2328; }
+    .tb { font-size: 14px; font-weight: 600; fill: #1f2328; }
+    .s  { font-size: 12px; fill: #57606a; }
+    .h  { font-size: 18px; font-weight: 600; fill: #1f2328; }
+    .w  { font-size: 12px; fill: #cf222e; font-weight: 600; }
+    .board { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.5; }
+    .pad  { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+    .pin  { fill: #ffffff; stroke: #24292f; stroke-width: 1.5; }
+    .nc   { fill: #f6f8fa; stroke: #cf222e; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .dash { stroke: #9a6700; stroke-width: 2; fill: none; stroke-dasharray: 7 5; }
+  </style>
+  <rect width="980" height="540" fill="#ffffff"/>
+  <text x="20" y="32" class="h">Planned connection - SEGGER J-Link (20-pin) to the main-PCB test pads</text>
+  <text x="20" y="54" class="s">J-Link pin numbers from SEGGER's interface description. Target side = silkscreen labels. Not yet tested; pad functions are hypotheses.</text>
+
+  <rect x="20" y="76" width="520" height="380" rx="10" class="board"/>
+  <text x="36" y="100" class="tb">J-Link, 20-pin 0.1" connector (SWD use)</text>
+
+  <rect x="600" y="76" width="360" height="380" rx="10" class="board"/>
+  <text x="616" y="100" class="tb">LILJEBAGGE main PCB, rear test pads</text>
+
+  <!-- rows -->
+  <g>
+    <rect x="40" y="120" width="200" height="34" rx="4" class="pin"/><text x="54" y="142" class="t">Pin 1  VTref</text>
+    <rect x="740" y="120" width="200" height="34" rx="17" class="pad"/><text x="760" y="142" class="t">VCC_MCU? (measure)</text>
+    <path d="M240,137 L740,137" class="dash"/>
+    <text x="300" y="128" class="s">VTref senses the target I/O voltage (input)</text>
+  </g>
+  <g>
+    <rect x="40" y="170" width="200" height="34" rx="4" class="pin"/><text x="54" y="192" class="t">Pin 7  SWDIO</text>
+    <rect x="740" y="170" width="200" height="34" rx="17" class="pad"/><text x="760" y="192" class="t">DIO</text>
+    <path d="M240,187 L740,187" class="dash"/>
+  </g>
+  <g>
+    <rect x="40" y="220" width="200" height="34" rx="4" class="pin"/><text x="54" y="242" class="t">Pin 9  SWCLK</text>
+    <rect x="740" y="220" width="200" height="34" rx="17" class="pad"/><text x="760" y="242" class="t">CLK</text>
+    <path d="M240,237 L740,237" class="dash"/>
+  </g>
+  <g>
+    <rect x="40" y="270" width="200" height="34" rx="4" class="pin"/><text x="54" y="292" class="t">Pin 15  nRESET</text>
+    <rect x="740" y="270" width="200" height="34" rx="17" class="pad"/><text x="760" y="292" class="t">RST</text>
+    <path d="M240,287 L740,287" class="dash"/>
+  </g>
+  <g>
+    <rect x="40" y="320" width="200" height="34" rx="4" class="pin"/><text x="54" y="342" class="t">Pin 4 (any even 4-20)  GND</text>
+    <rect x="740" y="320" width="200" height="34" rx="17" class="pad"/><text x="760" y="342" class="t">GND</text>
+    <path d="M240,337 L740,337" class="dash"/>
+  </g>
+  <g>
+    <rect x="40" y="370" width="200" height="34" rx="4" class="nc"/><text x="54" y="392" class="t">Pin 19  5V-Supply</text>
+    <text x="260" y="392" class="w">leave unconnected - do not power the target from the probe</text>
+  </g>
+  <g>
+    <rect x="40" y="414" width="200" height="30" rx="4" class="nc"/><text x="54" y="434" class="t">Pin 13  SWO</text>
+    <text x="260" y="434" class="s">optional; no matching pad identified</text>
+  </g>
+
+  <text x="20" y="482" class="s">Target power: keep the thermostat on its own batteries (or a current-limited bench supply at battery voltage). Connect GND first.</text>
+  <text x="20" y="500" class="s">First session must be read-only (identify the debug port, read device info / security status). No erase, unlock or flash write.</text>
+  <path d="M640,524 L680,524" class="dash"/><text x="688" y="528" class="s">planned, not yet tested</text>
+</svg>
