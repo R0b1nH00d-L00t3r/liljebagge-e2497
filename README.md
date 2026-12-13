@@ -7,6 +7,8 @@
 ![Protocol](https://img.shields.io/badge/protocol-Matter%20over%20Thread-555555)
 ![SWD access](https://img.shields.io/badge/SWD%20access-not%20yet%20tested-9a6700)
 ![Firmware dump](https://img.shields.io/badge/firmware%20dump-none-9a6700)
+![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-555555)
+![Code licence](https://img.shields.io/badge/code-MIT-555555)
 
 Hardware teardown, debug interfaces and reverse engineering of the IKEA LILJEBAGGE E2497 Matter over Thread radiator thermostat.
 
@@ -48,6 +50,7 @@ Every technical statement in this repository carries one of these labels:
 15. [Community contributions](#15-community-contributions)
 16. [Sources and technical references](#16-sources-and-technical-references)
 - [Disclaimer](#disclaimer)
+- [Licence](#licence)
 - [Repository layout](#repository-layout)
 
 Detailed notes: [hardware](docs/hardware.md) · [teardown](docs/teardown.md) · [debug interfaces](docs/debug-interface.md) · [firmware analysis](docs/firmware-analysis.md) · [research notes and verification log](docs/research-notes.md)
@@ -433,12 +436,25 @@ This repository documents independent research for educational and interoperabil
 
 The full bilingual text is in [DISCLAIMER.md](DISCLAIMER.md).
 
+## Licence
+
+| Content | Licence |
+|---|---|
+| Documentation, photographs (`images/`) and diagrams (`diagrams/`) | [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-docs) |
+| Source code (scripts, tools, firmware), if added | [MIT](LICENSE) |
+
+Suggested attribution: *"IKEA LILJEBAGGE E2497 – Hardware Teardown and Reverse Engineering", R0b1nH00d-L00t3r, https://github.com/R0b1nH00d-L00t3r/liljebagge-e2497, CC BY 4.0.*
+
+The licences do not grant rights to third-party trademarks or logos (for example IKEA or Silicon Labs) that are visible in the photographs or named in the text.
+
 ## Repository layout
 
 ```
 liljebagge-e2497/
 ├── README.md / README.de.md     Main documentation (EN / DE)
 ├── DISCLAIMER.md                Liability disclaimer (EN / DE)
+├── LICENSE                      MIT licence for code
+├── LICENSE-docs                 CC BY 4.0 for documentation, images, diagrams
 ├── CONTRIBUTING.md              How to contribute, photo and data rules
 ├── CHANGELOG.md
 ├── docs/                        Detailed technical notes
@@ -449,4 +465,3 @@ liljebagge-e2497/
 └── diagrams/                    SVG diagrams
 ```
 
-No licence has been chosen for this repository yet. Until one is added, all rights are reserved by the authors.

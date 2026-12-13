@@ -7,6 +7,8 @@
 ![Protocol](https://img.shields.io/badge/protocol-Matter%20over%20Thread-555555)
 ![SWD access](https://img.shields.io/badge/SWD%20access-not%20yet%20tested-9a6700)
 ![Firmware dump](https://img.shields.io/badge/firmware%20dump-none-9a6700)
+![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-555555)
+![Code licence](https://img.shields.io/badge/code-MIT-555555)
 
 Hardware-Teardown, Debug-Schnittstellen und Reverse Engineering des IKEA LILJEBAGGE E2497, eines Heizkörperthermostats mit Matter over Thread.
 
@@ -48,6 +50,7 @@ Jede technische Aussage in diesem Repository trägt eine dieser Kennzeichnungen.
 15. [Mitwirkung durch die Community](#15-mitwirkung-durch-die-community)
 16. [Quellen und technische Referenzen](#16-quellen-und-technische-referenzen)
 - [Haftungsausschluss](#haftungsausschluss)
+- [Lizenz](#lizenz)
 - [Aufbau des Repositorys](#aufbau-des-repositorys)
 
 Detaillierte Notizen (Englisch): [Hardware](docs/hardware.md) · [Demontage](docs/teardown.md) · [Debug-Schnittstellen](docs/debug-interface.md) · [Firmware-Analyse](docs/firmware-analysis.md) · [Recherchenotizen und Verifikationsprotokoll](docs/research-notes.md)
@@ -433,12 +436,25 @@ Dieses Repository dokumentiert unabhängige Forschung zu Bildungs- und Interoper
 
 Der vollständige zweisprachige Text steht in [DISCLAIMER.md](DISCLAIMER.md).
 
+## Lizenz
+
+| Inhalt | Lizenz |
+|---|---|
+| Dokumentation, Fotos (`images/`) und Diagramme (`diagrams/`) | [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](LICENSE-docs) |
+| Quellcode (Skripte, Werkzeuge, Firmware), sofern hinzugefügt | [MIT](LICENSE) |
+
+Vorgeschlagene Namensnennung: *„IKEA LILJEBAGGE E2497 – Hardware Teardown and Reverse Engineering“, R0b1nH00d-L00t3r, https://github.com/R0b1nH00d-L00t3r/liljebagge-e2497, CC BY 4.0.*
+
+Die Lizenzen gewähren keine Rechte an Marken oder Logos Dritter (zum Beispiel IKEA oder Silicon Labs), die auf den Fotos sichtbar oder im Text genannt sind. Rechtlich maßgeblich sind die englischen Lizenztexte.
+
 ## Aufbau des Repositorys
 
 ```
 liljebagge-e2497/
 ├── README.md / README.de.md     Hauptdokumentation (EN / DE)
 ├── DISCLAIMER.md                Haftungsausschluss (EN / DE)
+├── LICENSE                      MIT-Lizenz für Code
+├── LICENSE-docs                 CC BY 4.0 für Dokumentation, Bilder, Diagramme
 ├── CONTRIBUTING.md              Mitwirkung, Regeln für Fotos und Daten
 ├── CHANGELOG.md
 ├── docs/                        Detaillierte technische Notizen (Englisch)
@@ -449,4 +465,3 @@ liljebagge-e2497/
 └── diagrams/                    SVG-Diagramme
 ```
 
-Für dieses Repository wurde noch keine Lizenz festgelegt. Bis eine Lizenz hinzugefügt wird, liegen alle Rechte bei den Autoren.

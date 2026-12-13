@@ -2,6 +2,12 @@
 
 All notable changes to this documentation project are listed here.
 
+## [0.1.1] – 2026-12-13
+
+### Added
+- Licences: CC BY 4.0 for documentation, photographs and diagrams (`LICENSE-docs`), MIT for code (`LICENSE`).
+- Licence sections in both READMEs and licensing note for contributions.
+
 ## [0.1.0] – 2026-12-13
 
 ### Added

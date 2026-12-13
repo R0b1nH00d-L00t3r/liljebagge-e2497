@@ -30,6 +30,10 @@ Firmware dumps or memory reads from a device (they contain device-specific attes
 
 Open an issue to discuss larger changes. For pull requests, keep one topic per pull request and describe what was verified and how.
 
+### Licensing of contributions
+
+By submitting a contribution you agree that documentation, photographs and diagrams are licensed under [CC BY 4.0](LICENSE-docs) and code under the [MIT licence](LICENSE), and you confirm that you have the right to do so (for example, that you took the photographs yourself).
+
 ---
 
 ## Deutsch
@@ -59,3 +63,7 @@ Firmware-Dumps oder Speicherauszüge eines Geräts (sie enthalten gerätespezifi
 ### Ablauf
 
 Größere Änderungen bitte zuerst in einem Issue besprechen. Pro Pull Request ein Thema; beschreiben, was wie überprüft wurde.
+
+### Lizenzierung von Beiträgen
+
+Mit dem Einreichen eines Beitrags erklärst du dich damit einverstanden, dass Dokumentation, Fotos und Diagramme unter [CC BY 4.0](LICENSE-docs) und Code unter der [MIT-Lizenz](LICENSE) stehen, und bestätigst, dass du dazu berechtigt bist (zum Beispiel, weil du die Fotos selbst aufgenommen hast).
