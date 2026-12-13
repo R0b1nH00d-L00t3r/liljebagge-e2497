@@ -34,7 +34,7 @@
   </g>
   <g>
     <rect x="40" y="224" width="150" height="34" rx="17" class="swd"/><text x="60" y="246" class="tb">RST</text>
-    <text x="300" y="246" class="t">Reset</text>
+    <text x="300" y="246" class="t">Reset (idles 1.8 V)</text>
     <rect x="600" y="224" width="330" height="34" rx="4" class="pin"/><text x="614" y="246" class="t">RESETn  -  pin 13  -  internal pull-up to DVDD</text>
     <path d="M190,241 L288,241 M540,241 L600,241" class="dash"/>
   </g>
@@ -46,7 +46,7 @@
   </g>
   <g>
     <rect x="40" y="324" width="150" height="34" rx="17" class="pad"/><text x="60" y="346" class="tb">VCC_MCU?</text>
-    <text x="300" y="346" class="t">VTref candidate (measure first)</text>
+    <text x="300" y="346" class="t">VTref candidate, 3.3 V measured</text>
     <rect x="600" y="324" width="330" height="34" rx="4" class="pin"/><text x="614" y="346" class="t">IOVDD  -  pin 42  (supply 1.71 - 3.8 V)</text>
     <path d="M190,341 L288,341 M540,341 L600,341" class="dash"/>
   </g>
@@ -56,7 +56,7 @@
     <rect x="600" y="374" width="330" height="34" rx="4" class="pin"/><text x="614" y="396" class="t">PA03  -  pin 29  -  GPIO.SWV</text>
   </g>
 
-  <text x="20" y="440" class="s">The "VCC_MCU?" label is only partly legible and its pad assignment is uncertain. Measure its voltage against GND before using it as VTref.</text>
+  <text x="20" y="440" class="s">The "VCC_MCU?" label is only partly legible and its pad assignment is uncertain. Measured on the sample: 3.3 V; RST idles at 1.8 V.</text>
   <text x="20" y="458" class="s">Debug access may be disabled by the debug-lock configuration of the Secure Engine; the pads being present does not imply that SWD is open.</text>
   <path d="M640,484 L680,484" class="dash"/><text x="688" y="488" class="s">hypothesis, not yet tested</text>
 </svg>

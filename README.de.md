@@ -18,7 +18,7 @@ Dies ist ein unabhängiges Forschungsprojekt. Es besteht keine Verbindung zu IKE
 > Das Öffnen des Geräts, das Anschließen von Debug-Hardware oder Änderungen an der Firmware können das Thermostat dauerhaft beschädigen und gerätespezifische Daten löschen. Ein fehlerhaftes Heizkörperthermostat kann Überhitzung, Frost- oder Wasserschäden verursachen. Lies den [Haftungsausschluss](#haftungsausschluss), bevor du einen Schritt aus diesem Repository nachvollziehst.
 
 > [!NOTE]
-> **Stand (13. Dezember 2026):** Das Gerät wurde zerstörungsfrei geöffnet, beide Platinen wurden fotografiert und dokumentiert. Erste Durchgangsprüfungen im stromlosen Zustand sind erfolgt ([Messprotokoll](docs/measurements.md)); ein ESP32 als SWD-Debugger ist eingerichtet, aber noch nicht angeschlossen. **Es wurden bisher keine Spannungsmessung, keine SWD- oder UART-Verbindung zum Thermostat, kein Firmware-Dump und keine alternative Firmware versucht.** Signalzuordnungen beruhen auf Bestückungsdruck und Datenblättern.
+> **Stand (13. Dezember 2026):** Das Gerät wurde zerstörungsfrei geöffnet, beide Platinen wurden fotografiert und dokumentiert. Durchgangs- und Spannungsmessungen an den Testpads sind erfolgt ([Messprotokoll](docs/measurements.md)): Der Logikpegel beträgt 3,3 V. Ein ESP32 als SWD-Debugger ist eingerichtet, aber noch nicht angeschlossen. **Es wurden bisher keine SWD- oder UART-Verbindung zum Thermostat, kein Firmware-Dump und keine alternative Firmware versucht.** Signalfunktionen beruhen weiterhin auf Bestückungsdruck und Datenblättern.
 
 ## Verifikationsstufen
 
@@ -182,7 +182,7 @@ Die Anordnung der Blöcke ist schematisch. Gestrichelte Verbindungen sind Annahm
 | L1 | Leistungsinduktivität, Aufdruck `2R2` | Visually confirmed |
 | U1 | 8-poliges IC neben L1; zusammen mit L1 vermutlich ein DC/DC-(Aufwärts-)Wandler | Hypothesis |
 | U5, Q1, Q2, Q6, Q8, Q9 | Kleine 3-polige Bauteile; Q6/Q8/Q9 als Gruppe, möglicherweise eine Motortreiberstufe | Hypothesis |
-| Weißes 2-poliges Bauteil | Oberer Rand der Rückseite; möglicherweise eine Status-LED hinter dem Lichtleiter des Gehäuses | Hypothesis |
+| Weißes 2-poliges Bauteil (22) | Oberer Rand der Rückseite; leuchtet rot, wenn die Platine ohne Displayplatine versorgt wird – eine LED | LED **Measured** (leuchtend beobachtet); Bedeutung des roten Zustands unbekannt |
 | BA+ / BA– | Batterie-Federkontakte | Visually confirmed |
 | Kreisförmige Kontur | Bestückungsdruck-Kreis in Platinenmitte; Zweck unbekannt | Visually confirmed |
 | Testpads | GND, VCC_MCU (teilweise lesbar), RST, RF, CLK, DIO, TX, RX, I2C-SDA, I2C-SCL, BAT+, BAT–, Power_EN, K1, K2, eine unleserliche Beschriftung | Siehe [Abschnitt 8](#8-identifizierte-testpunkte) |
@@ -261,16 +261,16 @@ Alle folgenden Beschriftungen sind auf den Fotos **Visually confirmed**. Funktio
 
 | # | Beschriftung | Vermutete Funktion | Hinweise |
 |---|---|---|---|
-| 1 | `CLK` | SWD-Takt (SWCLK, PA01) | Vierergruppe am Platinenrand mit DIO, TX, RX |
-| 2 | `DIO` | SWD-Daten (SWDIO, PA02) | |
-| 3 | `RST` | SoC-Reset (RESETn) | Einzelnes Pad nahe dem oberen Rand |
+| 1 | `CLK` | SWD-Takt (SWCLK, PA01) | Ruhepegel ≈ 0 V (gemessen). Vierergruppe am Platinenrand mit DIO, TX, RX |
+| 2 | `DIO` | SWD-Daten (SWDIO, PA02) | Ruhepegel 3,3 V (gemessen) |
+| 3 | `RST` | SoC-Reset (RESETn) | Ruhepegel **1,8 V** (gemessen) – nicht mit 3,3 V treiben. Einzelnes Pad nahe dem oberen Rand |
 | 4 | `GND` | Masse – **Measured**: Durchgang zum Batterie-Minuskontakt (BA–) | Beschriftung teilweise lesbar |
-| 5 | `VCC_MCU` (?) | SoC-Versorgung, Kandidat für VTref | Beschriftung teilweise lesbar; Padzuordnung unsicher – zuerst messen |
-| 6 | `TX` | UART Senden (vom SoC) | Richtung nicht überprüft |
-| 7 | `RX` | UART Empfangen (zum SoC) | Richtung nicht überprüft |
+| 5 | `VCC_MCU` (?) | SoC-Versorgung, Kandidat für VTref | 3,3 V (gemessen, in dieser Messung gleich BAT+). Beschriftung teilweise lesbar |
+| 6 | `TX` | UART Senden (vom SoC) | Ruhepegel 3,3 V (gemessen); Richtung nicht überprüft |
+| 7 | `RX` | UART Empfangen (zum SoC) | Ruhepegel 3,3 V (gemessen); Richtung nicht überprüft |
 | 8 | `I2C-SDA` | Busdaten, vermutlich zur Displayplatine | |
 | 9 | `I2C-SCL` | Bustakt, vermutlich zur Displayplatine | |
-| 10 | `BAT+` | Batterie plus | |
+| 10 | `BAT+` | Batterie plus | 3,3 V mit den verwendeten Zellen (gemessen) |
 | 11 | `BAT-` | Batterie minus | |
 | 12 | `Power_EN` | Versorgungsfreigabe (Display oder Peripherie?) | |
 | 13 | `K2` | Unbekannt – möglicherweise Taster- oder Motor-Sensorleitung | |
@@ -278,7 +278,7 @@ Alle folgenden Beschriftungen sind auf den Fotos **Visually confirmed**. Funktio
 | 15 | unleserlich | Unbekannt | Neben dem weißen 2-poligen Bauteil |
 | 16 | `RF` | HF-Testpunkt | **Kein Debug-Pad. Nicht anschließen.** |
 
-**Measured (stromlos):** `CLK`, `DIO`, `RST`, `VCC_MCU?`, `TX` und `RX` haben keinen Durchgang zu `GND`. Ein direkter Kurzschluss gegen Masse ist damit ausgeschlossen, die Signale sind damit aber nicht identifiziert. Siehe [Messprotokoll](docs/measurements.md).
+**Measured (stromlos):** `CLK`, `DIO`, `RST`, `VCC_MCU?`, `TX` und `RX` haben keinen Durchgang zu `GND`. Ein direkter Kurzschluss gegen Masse ist damit ausgeschlossen, die Signale sind damit aber nicht identifiziert. **Measured (versorgt, Display nicht angeschlossen):** Ruhepegel wie oben angegeben. Siehe [Messprotokoll](docs/measurements.md).
 
 ### Displayplatine `P-XTRV-A2 V2.0`
 
@@ -312,8 +312,8 @@ OpenOCD 0.12.0 (das aktuelle Release) unterstützt das Flash der Series 2 nicht.
 
 ### Sicheres Vorgehen
 
-1. Zuerst messen (Batterien eingelegt, nichts angeschlossen): Spannung an `VCC_MCU?`, `CLK`, `DIO`, `RST`, `TX`, `RX` gegen `GND`. Logikpegel bestätigen, bevor ein Adapter angeschlossen wird.
-2. Zuerst GND verbinden, dann SWCLK, SWDIO und optional nRESET. Niemals einen Versorgungsausgang des Adapters anschließen.
+1. Zuerst messen (Batterien eingelegt, nichts angeschlossen): Spannung an `VCC_MCU?`, `CLK`, `DIO`, `RST`, `TX`, `RX` gegen `GND`. Beim untersuchten Exemplar: 3,3-V-Logik, `RST` bei 1,8 V ([Messprotokoll](docs/measurements.md)).
+2. Zuerst GND verbinden, dann SWCLK und SWDIO. `RST` zunächst nicht anschließen – der Pin liegt im Ruhezustand bei 1,8 V und darf nicht mit 3,3 V getrieben werden. Niemals einen Versorgungsausgang des Adapters anschließen.
 3. Nur lesen: Debug-Port identifizieren, Geräteinformationen und Status der Secure Engine auslesen (`commander device info`, `commander security status` oder in OpenOCD `dap info` und `silabs_s2_dci_read_se_status`).
 4. Ergebnis dokumentieren, bevor irgendetwas anderes geschieht.
 
@@ -360,7 +360,7 @@ Einschränkungen: Ist Secure Boot mit einem IKEA-Schlüssel aktiv, startet unsig
 | # | Untersuchung | Status |
 |---|---|---|
 | 1 | Elektrische Verifikation der SWD-Testpunkte (Durchgang Pad ↔ SoC-Pin) | In Arbeit – GND bestätigt, keine Kurzschlüsse gegen GND |
-| 2 | Messung der tatsächlichen Logikspannung (VCC_MCU, IOVDD, 3.3V-Pad) | Als Nächstes |
+| 2 | Messung der tatsächlichen Logikspannung (VCC_MCU, IOVDD, 3.3V-Pad) | Für die Hauptplatine erledigt: 3,3-V-Logik, RST 1,8 V; `3.3V`-Pad der Displayplatine noch nicht gemessen |
 | 3 | Analyse der UART-Boot-Ausgaben | Geplant |
 | 4 | ESP32 als CMSIS-DAP-Debugger | Debugger eingerichtet, ohne Zielgerät geprüft |
 | 5 | Verbindung mittels OpenOCD (Build aus master, `target/silabs/xg24.cfg`) | Geplant |

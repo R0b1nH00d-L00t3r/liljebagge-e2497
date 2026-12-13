@@ -47,7 +47,7 @@ Photo: [06-main-pcb-bottom-test-points.jpg](../images/original/06-main-pcb-botto
 | Q6, Q8, Q9 | Three 3-pin packages in a row | Possibly part of the motor driver | Hypothesis |
 | R1 | Resistor next to `BAT-` | Possibly current sense in the battery return path | Hypothesis |
 | M1 | 2-pin connector, red and black wires to the drive unit | Valve motor connection | Hypothesis |
-| White 2-pin part | Upper edge | Indicator LED behind the light guide | Hypothesis |
+| White 2-pin part | Upper edge | LED; lights red when the board is powered without the display PCB ([measurement log](measurements.md#m3--dc-voltages-powered)) | LED observed; meaning of red unknown |
 | BA+ / BA– | Spring battery contacts | Battery connection | Visually confirmed |
 | Silkscreen circle | Large circle around the board centre | Keep-out or mechanical outline | Hypothesis |
 

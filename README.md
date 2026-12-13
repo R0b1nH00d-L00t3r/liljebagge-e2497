@@ -18,7 +18,7 @@ This is an independent research project. It is not affiliated with, endorsed by 
 > Opening the device, attaching debug hardware or changing firmware can permanently damage the thermostat and erase device-specific data. A faulty radiator thermostat can cause overheating, frost or water damage. Read the [disclaimer](#disclaimer) before you follow any step in this repository.
 
 > [!NOTE]
-> **Current state (13 December 2026):** The device has been opened non-destructively and both circuit boards have been photographed and documented. First unpowered continuity checks have been made ([measurement log](docs/measurements.md)); an ESP32 SWD probe has been set up but not yet connected. **No voltage measurement, no SWD or UART connection to the thermostat, no firmware dump and no alternative firmware has been attempted yet.** Signal assignments are derived from silkscreen labels and data sheets.
+> **Current state (13 December 2026):** The device has been opened non-destructively and both circuit boards have been photographed and documented. Continuity and voltage measurements on the test pads have been made ([measurement log](docs/measurements.md)): the logic level is 3.3 V. An ESP32 SWD probe has been set up but not yet connected. **No SWD or UART connection to the thermostat, no firmware dump and no alternative firmware has been attempted yet.** Signal functions are still derived from silkscreen labels and data sheets.
 
 ## Verification levels
 
@@ -182,7 +182,7 @@ Block placement is schematic. Dashed connections are assumptions; no traces have
 | L1 | Power inductor, marking `2R2` | Visually confirmed |
 | U1 | 8-pin IC next to L1; together with L1 probably a DC-DC (boost) converter | Hypothesis |
 | U5, Q1, Q2, Q6, Q8, Q9 | Small 3-pin devices; Q6/Q8/Q9 in a group, possibly a motor driver stage | Hypothesis |
-| White 2-pin part | Top edge of the rear side; possibly an indicator LED behind the housing light guide | Hypothesis |
+| White 2-pin part (22) | Top edge of the rear side; lights red when the board is powered without the display PCB – an LED | LED **Measured** (observed lit); meaning of the red state unknown |
 | BA+ / BA– | Battery spring contacts | Visually confirmed |
 | Circular outline | Silkscreen circle in the board centre; purpose unknown | Visually confirmed |
 | Test pads | GND, VCC_MCU (partly legible), RST, RF, CLK, DIO, TX, RX, I2C-SDA, I2C-SCL, BAT+, BAT–, Power_EN, K1, K2, one illegible label | See [section 8](#8-identified-test-points) |
@@ -261,16 +261,16 @@ All labels below are **Visually confirmed** from the photographs. Function assig
 
 | # | Label | Presumed function | Notes |
 |---|---|---|---|
-| 1 | `CLK` | SWD clock (SWCLK, PA01) | Group of four pads at the board edge with DIO, TX, RX |
-| 2 | `DIO` | SWD data (SWDIO, PA02) | |
-| 3 | `RST` | SoC reset (RESETn) | Separate pad near the top edge |
+| 1 | `CLK` | SWD clock (SWCLK, PA01) | Idle ≈ 0 V (measured). Group of four pads at the board edge with DIO, TX, RX |
+| 2 | `DIO` | SWD data (SWDIO, PA02) | Idle 3.3 V (measured) |
+| 3 | `RST` | SoC reset (RESETn) | Idle **1.8 V** (measured) – do not drive with 3.3 V. Separate pad near the top edge |
 | 4 | `GND` | Ground – **Measured**: continuity to battery minus (BA–) | Label partly legible |
-| 5 | `VCC_MCU` (?) | SoC supply, VTref candidate | Label partly legible; pad assignment uncertain – measure first |
-| 6 | `TX` | UART transmit (from SoC) | Direction not verified |
-| 7 | `RX` | UART receive (to SoC) | Direction not verified |
+| 5 | `VCC_MCU` (?) | SoC supply, VTref candidate | 3.3 V (measured, equal to BAT+ in this measurement). Label partly legible |
+| 6 | `TX` | UART transmit (from SoC) | Idle 3.3 V (measured); direction not verified |
+| 7 | `RX` | UART receive (to SoC) | Idle 3.3 V (measured); direction not verified |
 | 8 | `I2C-SDA` | Bus data, probably to the display PCB | |
 | 9 | `I2C-SCL` | Bus clock, probably to the display PCB | |
-| 10 | `BAT+` | Battery positive | |
+| 10 | `BAT+` | Battery positive | 3.3 V with the cells used (measured) |
 | 11 | `BAT-` | Battery negative | |
 | 12 | `Power_EN` | Power enable (display or peripheral supply?) | |
 | 13 | `K2` | Unknown – possibly a button or motor sense line | |
@@ -278,7 +278,7 @@ All labels below are **Visually confirmed** from the photographs. Function assig
 | 15 | illegible | Unknown | Next to the white 2-pin part |
 | 16 | `RF` | RF test point | **Not a debug pad. Do not connect.** |
 
-**Measured (unpowered):** `CLK`, `DIO`, `RST`, `VCC_MCU?`, `TX` and `RX` show no continuity to `GND`. This rules out a hard short to ground but does not identify the signals. See the [measurement log](docs/measurements.md).
+**Measured (unpowered):** `CLK`, `DIO`, `RST`, `VCC_MCU?`, `TX` and `RX` show no continuity to `GND`. This rules out a hard short to ground but does not identify the signals. **Measured (powered, display not connected):** idle levels as listed above. See the [measurement log](docs/measurements.md).
 
 ### Display PCB `P-XTRV-A2 V2.0`
 
@@ -312,8 +312,8 @@ OpenOCD 0.12.0 (the latest release) does not support Series 2 flash. Upstream Op
 
 ### Safe procedure
 
-1. Measure first (batteries inserted, nothing connected): voltage of `VCC_MCU?`, `CLK`, `DIO`, `RST`, `TX`, `RX` against `GND`. Confirm the logic level before attaching any probe.
-2. Connect GND first, then SWCLK, SWDIO and optionally nRESET. Never connect a supply output of the probe.
+1. Measure first (batteries inserted, nothing connected): voltage of `VCC_MCU?`, `CLK`, `DIO`, `RST`, `TX`, `RX` against `GND`. On the examined sample: 3.3 V logic, `RST` at 1.8 V ([measurement log](docs/measurements.md)).
+2. Connect GND first, then SWCLK and SWDIO. Leave `RST` unconnected at first – it idles at 1.8 V and must not be driven with 3.3 V. Never connect a supply output of the probe.
 3. Read only: identify the debug port, read device information and Secure Engine status (`commander device info`, `commander security status`, or OpenOCD `dap info` and `silabs_s2_dci_read_se_status`).
 4. Document the result before doing anything else.
 
@@ -360,7 +360,7 @@ Constraints: if secure boot is enabled with IKEA's key, unsigned firmware will n
 | # | Investigation | Status |
 |---|---|---|
 | 1 | Electrical verification of the SWD test pads (continuity pad ↔ SoC pin) | In progress – GND confirmed, no shorts to GND |
-| 2 | Measurement of the actual logic voltage (VCC_MCU, IOVDD, 3.3V pad) | Next |
+| 2 | Measurement of the actual logic voltage (VCC_MCU, IOVDD, 3.3V pad) | Done for the main PCB: 3.3 V logic, RST 1.8 V; display `3.3V` pad not yet measured |
 | 3 | Analysis of UART boot output | Planned |
 | 4 | ESP32 as CMSIS-DAP debugger | Probe set up and verified without target |
 | 5 | Connection with OpenOCD (master build, `target/silabs/xg24.cfg`) | Planned |

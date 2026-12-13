@@ -14,8 +14,8 @@ Equipment: multimeter, logic analyser (≥ 8 channels, 24 MHz or better), fine p
 | M1 | Batteries removed | Continuity `GND` pad ↔ `BAT-` ↔ battery minus contact | Common ground |
 | M2 | Batteries removed | Continuity `CLK` ↔ U4 pin 27 (PA01), `DIO` ↔ pin 28 (PA02), `RST` ↔ pin 13 | Direct connection or series resistor |
 | M3 | Batteries removed | Continuity of each FFC conductor CON1 n ↔ CON2 n and to the display pads | Pin order of the cable |
-| M4 | Batteries inserted | DC voltage of `VCC_MCU?`, `3.3V` (display), `BAT+` against `GND` | Battery voltage or regulated rail |
-| M5 | Batteries inserted | Idle level of `CLK`, `DIO`, `RST`, `TX`, `RX` | `RST` high (internal pull-up); `TX` high when idle |
+| M4 | Batteries inserted | DC voltage of `VCC_MCU?`, `3.3V` (display), `BAT+` against `GND` | Battery voltage or regulated rail – main PCB done, see [measurements.md](measurements.md) |
+| M5 | Batteries inserted | Idle level of `CLK`, `DIO`, `RST`, `TX`, `RX` | Done: CLK ≈ 0 V, DIO/TX/RX 3.3 V, RST 1.8 V |
 | M6 | Batteries inserted | Logic analyser on `TX`, `RX` during power-up and button presses | Boot log or silence |
 | M7 | Batteries inserted | Logic analyser on display `I2C_SCL` / `I2C_SDA` during display changes | Two-wire frames to the SM16020T |
 
@@ -29,9 +29,9 @@ Use the batteries (or a current-limited supply at 3.0 V) as the only power sourc
 |---|---|---|
 | `CLK` | SWCLK | PA01, pin 27, alternate function `GPIO.SWCLK` |
 | `DIO` | SWDIO | PA02, pin 28, alternate function `GPIO.SWDIO` |
-| `RST` | nRESET | RESETn, pin 13, internally pulled up to DVDD |
+| `RST` | nRESET | RESETn, pin 13, internally pulled up to DVDD – idles at 1.8 V on the sample, **do not drive with 3.3 V** |
 | `GND` | GND | VSS, pin 0 (exposed pad) |
-| `VCC_MCU?` | VTref | IOVDD, pin 42 (to be confirmed by M4) |
+| `VCC_MCU?` | VTref | 3.3 V measured; connection to IOVDD (pin 42) not yet confirmed |
 | – | SWO (optional) | PA03, pin 29, `GPIO.SWV` – no pad identified |
 
 Diagrams: [swd-pinout.svg](../diagrams/swd-pinout.svg) · [jlink-connection.svg](../diagrams/jlink-connection.svg) · [esp32-cmsis-dap-openocd.svg](../diagrams/esp32-cmsis-dap-openocd.svg)

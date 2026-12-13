@@ -35,6 +35,8 @@ Status as of 13 December 2026.
 | Test pad labels CLK, DIO, RST, TX, RX, I2C-SDA, I2C-SCL, BAT+, BAT-, Power_EN, K1, K2, RF | Visually confirmed | `06-main-pcb-bottom-test-points.jpg` |
 | `GND` pad connected to battery minus | Measured | Continuity test, [measurement log](measurements.md) M1 |
 | CLK, DIO, RST, VCC_MCU?, TX, RX not shorted to GND | Measured | Continuity test, [measurement log](measurements.md) M2 |
+| Logic level 3.3 V on CLK/DIO/TX/RX; RST idles at 1.8 V; BAT+ and VCC_MCU? both 3.3 V | Measured | [Measurement log](measurements.md) M3 |
+| White 2-pin part is an LED (lights red without display PCB) | Measured (observed) | [Measurement log](measurements.md) M3 |
 | CLK/DIO/RST = SWD | Hypothesis | Labels + data sheet; continuity pad ↔ SoC pin not yet tested |
 | TX/RX = UART | Hypothesis | Labels; not yet tested |
 | M1 = valve motor | Hypothesis | Two-wire cable into the drive unit |

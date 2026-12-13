@@ -80,6 +80,6 @@
   <text x="36" y="494" class="s">xg24.cfg / series2.cfg also define silabs_s2_dci_device_erase and silabs_s2_dci_device_lock. Do not call them: they are destructive or irreversible.</text>
 
   <text x="20" y="536" class="s">Alternatives: usbip + upstream OpenOCD master; or espressif/esp-usb-bridge on ESP32-S2 / ESP32-S3 as a wired USB CMSIS-DAP probe.</text>
-  <text x="20" y="554" class="s">Target I/O voltage is unknown until measured; 2 x AA gives roughly 2.0 - 3.2 V depending on cell type and charge.</text>
+  <text x="20" y="554" class="s">Measured on the sample: 3.3 V logic on CLK/DIO (no level shifter needed); RST idles at 1.8 V – leave GPIO26 unconnected for the first test.</text>
   <path d="M640,582 L680,582" class="dash"/><text x="688" y="586" class="s">planned, not yet tested</text>
 </svg>

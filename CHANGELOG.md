@@ -2,6 +2,15 @@
 
 All notable changes to this documentation project are listed here.
 
+## [0.1.4] – 2026-12-13
+
+### Added
+- Measurement M3: idle DC levels with the board powered (3.3 V logic on CLK/DIO/TX/RX, RST at 1.8 V, BAT+ and VCC_MCU? both 3.3 V).
+- Observation: the white 2-pin part is an LED; it lights red when the board runs without the display PCB.
+
+### Changed
+- Debug wiring advice: leave RST unconnected for the first SWD test; do not drive it with 3.3 V.
+
 ## [0.1.3] – 2026-12-13
 
 ### Added
