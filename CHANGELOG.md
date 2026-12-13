@@ -2,6 +2,11 @@
 
 All notable changes to this documentation project are listed here.
 
+## [0.1.6] – 2026-12-13
+
+### Changed
+- Valve-closing analysis: field observation (valve pin free, recalibration helps only briefly), hypothesis on warm-valve stalls, head-swap and close-run measurement as next tests; automated retry no longer recommended.
+
 ## [0.1.5] – 2026-12-13
 
 ### Added
