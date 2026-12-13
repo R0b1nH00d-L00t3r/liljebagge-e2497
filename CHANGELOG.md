@@ -2,6 +2,11 @@
 
 All notable changes to this documentation project are listed here.
 
+## [0.1.5] – 2026-12-13
+
+### Added
+- `docs/matter-and-valve-closing.md`: Matter view of a second unit in daily use (hardware version P2.3, firmware 1.1.6, exposed entities), known firmware behaviour, and an analysis of the valve-closing problem with possible mitigations. Personal data omitted.
+
 ## [0.1.4] – 2026-12-13
 
 ### Added

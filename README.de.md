@@ -54,13 +54,13 @@ Jede technische Aussage in diesem Repository trägt eine dieser Kennzeichnungen.
 - [Lizenz](#lizenz)
 - [Aufbau des Repositorys](#aufbau-des-repositorys)
 
-Detaillierte Notizen (Englisch): [Hardware](docs/hardware.md) · [Demontage](docs/teardown.md) · [Debug-Schnittstellen](docs/debug-interface.md) · [Firmware-Analyse](docs/firmware-analysis.md) · [Messprotokoll](docs/measurements.md) · [Recherchenotizen und Verifikationsprotokoll](docs/research-notes.md)
+Detaillierte Notizen (Englisch): [Hardware](docs/hardware.md) · [Demontage](docs/teardown.md) · [Debug-Schnittstellen](docs/debug-interface.md) · [Firmware-Analyse](docs/firmware-analysis.md) · [Messprotokoll](docs/measurements.md) · [Matter-Schnittstelle und Ventilschließen](docs/matter-and-valve-closing.md) · [Recherchenotizen und Verifikationsprotokoll](docs/research-notes.md)
 
 ---
 
 ## 1. Projektübersicht und Motivation
 
-Der LILJEBAGGE (Typ E2497) ist ein batteriebetriebenes smartes Heizkörperthermostat von IKEA. Er nutzt Matter over Thread und lässt sich direkt am Gerät oder über einen Matter-Controller bedienen. Seit der Firmware 1.1.6 berichten Nutzer in öffentlichen Diskussionen über Probleme bei der Ventilkalibrierung und beim Schließen des Ventils (siehe [Home-Assistant-Issue 196913](https://github.com/home-assistant/core/issues/196913)).
+Der LILJEBAGGE (Typ E2497) ist ein batteriebetriebenes smartes Heizkörperthermostat von IKEA. Er nutzt Matter over Thread und lässt sich direkt am Gerät oder über einen Matter-Controller bedienen. Seit der Firmware 1.1.6 berichten Nutzer in öffentlichen Diskussionen über Probleme bei der Ventilkalibrierung und beim Schließen des Ventils (siehe [Home-Assistant-Issue 196913](https://github.com/home-assistant/core/issues/196913)). Hintergrund, aktuelle Erklärung und mögliche Gegenmaßnahmen (Englisch): [docs/matter-and-valve-closing.md](docs/matter-and-valve-closing.md).
 
 Das Repository verfolgt drei Ziele:
 
@@ -371,7 +371,7 @@ Einschränkungen: Ist Secure Boot mit einem IKEA-Schlüssel aktiv, startet unsig
 | 10 | Analyse des Bootloaders | Geplant |
 | 11 | Analyse der I²C-/Zweidraht-Displaykommunikation | Geplant |
 | 12 | Analyse der Motorsteuerung | Geplant |
-| 13 | Analyse der Ventilkalibrierung | Geplant |
+| 13 | Analyse der Ventilkalibrierung | Begonnen – [Matter-Sicht und Analyse des Ventilschließens](docs/matter-and-valve-closing.md) |
 | 14 | Untersuchung der Temperaturregelung | Geplant |
 | 15 | Machbarkeitsstudie für eine alternative Firmware | Geplant |
 | 16 | Integration zusätzlicher Funktionen für Home Assistant | Geplant |

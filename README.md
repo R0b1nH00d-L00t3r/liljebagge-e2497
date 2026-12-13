@@ -54,13 +54,13 @@ Every technical statement in this repository carries one of these labels:
 - [Licence](#licence)
 - [Repository layout](#repository-layout)
 
-Detailed notes: [hardware](docs/hardware.md) · [teardown](docs/teardown.md) · [debug interfaces](docs/debug-interface.md) · [firmware analysis](docs/firmware-analysis.md) · [measurement log](docs/measurements.md) · [research notes and verification log](docs/research-notes.md)
+Detailed notes: [hardware](docs/hardware.md) · [teardown](docs/teardown.md) · [debug interfaces](docs/debug-interface.md) · [firmware analysis](docs/firmware-analysis.md) · [measurement log](docs/measurements.md) · [Matter interface and valve closing](docs/matter-and-valve-closing.md) · [research notes and verification log](docs/research-notes.md)
 
 ---
 
 ## 1. Project overview and motivation
 
-The LILJEBAGGE (type E2497) is a battery-powered smart radiator thermostat sold by IKEA. It uses Matter over Thread and can be operated directly on the device or through a Matter controller. Since the release of firmware 1.1.6, users have reported valve calibration and closing problems in public discussions (see [Home Assistant issue 196913](https://github.com/home-assistant/core/issues/196913)).
+The LILJEBAGGE (type E2497) is a battery-powered smart radiator thermostat sold by IKEA. It uses Matter over Thread and can be operated directly on the device or through a Matter controller. Since the release of firmware 1.1.6, users have reported valve calibration and closing problems in public discussions (see [Home Assistant issue 196913](https://github.com/home-assistant/core/issues/196913)). Background, the current explanation and possible mitigations: [docs/matter-and-valve-closing.md](docs/matter-and-valve-closing.md).
 
 This repository has three goals:
 
@@ -371,7 +371,7 @@ Constraints: if secure boot is enabled with IKEA's key, unsigned firmware will n
 | 10 | Analysis of the bootloader | Planned |
 | 11 | Analysis of the I²C / two-wire display communication | Planned |
 | 12 | Analysis of the motor control | Planned |
-| 13 | Analysis of the valve calibration | Planned |
+| 13 | Analysis of the valve calibration | Started – [Matter view and valve-closing analysis](docs/matter-and-valve-closing.md) |
 | 14 | Investigation of the temperature control | Planned |
 | 15 | Feasibility study for alternative firmware | Planned |
 | 16 | Integration of additional functions for Home Assistant | Planned |
