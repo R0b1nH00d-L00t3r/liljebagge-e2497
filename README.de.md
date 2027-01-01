@@ -180,7 +180,8 @@ Die Anordnung der Blöcke ist schematisch. Gestrichelte Verbindungen sind Annahm
 |---|---|---|
 | M1 | 2-poliger Steckverbinder mit rot/schwarzem Kabel in die Antriebseinheit; vermutlich der Ventilmotor | Steckverbinder visually confirmed; Motor = Hypothese |
 | L1 | Leistungsinduktivität, Aufdruck `2R2` | Visually confirmed |
-| U1 | 8-poliges IC neben L1; zusammen mit L1 vermutlich ein DC/DC-(Aufwärts-)Wandler | Hypothesis |
+| U1 | 6-poliges IC neben L1, `LP6261A FN1A3`; einstellbarer Aufwärtswandler | Datasheet verified |
+| U3 | 6-poliges IC oberhalb von L1, `TFDg44`; Funktion unbekannt | Aufdruck visually confirmed |
 | U5, Q1, Q2, Q6, Q8, Q9 | Kleine 3-polige Bauteile; Q6/Q8/Q9 als Gruppe, möglicherweise eine Motortreiberstufe | Hypothesis |
 | Weißes 2-poliges Bauteil (22) | Oberer Rand der Rückseite; leuchtet rot, wenn die Platine ohne Displayplatine versorgt wird – eine LED | LED **Measured** (leuchtend beobachtet); Bedeutung des roten Zustands unbekannt |
 | BA+ / BA– | Batterie-Federkontakte | Visually confirmed |
@@ -285,7 +286,7 @@ Alle folgenden Beschriftungen sind auf den Fotos **Visually confirmed**. Funktio
 | # | Beschriftung | Vermutete Funktion |
 |---|---|---|
 | 4 | `GND` | Masse |
-| 5 | `3.3V` | Displayversorgung (nominal 3,3 V – nicht gemessen) |
+| 5 | `3.3V` | Displayversorgung, 3,335 V ([Measured](docs/measurements.md#display-rail-and-test-pads)) |
 | 6 | verdeckt | Unbekannt; Beschriftung vom Flachbandkabel verdeckt |
 | 7 | `I2C_SCL` | Taktleitung der SM16020T-Schnittstelle |
 | 8 | `I2C_SDA` | Datenleitung der SM16020T-Schnittstelle |
@@ -306,7 +307,7 @@ Die Pads `CLK`, `DIO`, `RST` und `GND` entsprechen dem SWD-Signalsatz des EFR32M
 
 <p align="center"><a href="diagrams/esp32-cmsis-dap-openocd.svg"><img src="diagrams/esp32-cmsis-dap-openocd.svg" alt="Verdrahtung ESP32 CMSIS-DAP und OpenOCD" width="900"></a></p>
 
-**Stand des Debuggers:** Ein ESP32 wurde mit dieser Firmware beschrieben; OpenOCD (elaphureLink-Build v0.4.0, enthält `target/silabs/xg24.cfg`) verbindet sich per WLAN ohne usbip-Treiber mit ihm. Die Verbindung zum Thermostat ist **Not yet tested**. Details (Englisch): [docs/debug-interface.md](docs/debug-interface.md#probe-setup-in-use-verified-without-target).
+**Stand der Debugger:** ESP32 per WLAN ohne Zielgerät geprüft. USB-CMSIS-DAP erreichte SWD und DCI an einem Thermostat; CPU-Zugriff gesperrt. Siehe [USB-SWD-Ergebnis](docs/debug-interface.md#usb-swd-result) (Englisch).
 
 OpenOCD 0.12.0 (das aktuelle Release) unterstützt das Flash der Series 2 nicht. Der Hauptzweig (master) von OpenOCD hat im Januar/Februar 2026 Unterstützung für Silicon Labs Series 2 erhalten, einschließlich `tcl/target/silabs/xg24.cfg`; erforderlich ist daher ein selbst gebautes OpenOCD aus master. Simplicity Commander, das Herstellerwerkzeug zum Auslesen von Sicherheitsstatus und OTP-Konfiguration, arbeitet nur mit J-Link-Adaptern.
 
@@ -314,7 +315,7 @@ OpenOCD 0.12.0 (das aktuelle Release) unterstützt das Flash der Series 2 nicht.
 
 1. Zuerst messen (Batterien eingelegt, nichts angeschlossen): Spannung an `VCC_MCU?`, `CLK`, `DIO`, `RST`, `TX`, `RX` gegen `GND`. Beim untersuchten Exemplar: 3,3-V-Logik, `RST` bei 1,8 V ([Messprotokoll](docs/measurements.md)).
 2. Zuerst GND verbinden, dann SWCLK und SWDIO. `RST` zunächst nicht anschließen – der Pin liegt im Ruhezustand bei 1,8 V und darf nicht mit 3,3 V getrieben werden. Niemals einen Versorgungsausgang des Adapters anschließen.
-3. Nur lesen: Debug-Port identifizieren, Geräteinformationen und Status der Secure Engine auslesen (`commander device info`, `commander security status` oder in OpenOCD `dap info` und `silabs_s2_dci_read_se_status`).
+3. Zielgerät vor dem OpenOCD-Start versorgen. [Status der Secure Engine](docs/debug-interface.md#first-session--read-only) auslesen, ohne auf das Gerät zu schreiben.
 4. Ergebnis dokumentieren, bevor irgendetwas anderes geschieht.
 
 > [!CAUTION]
@@ -326,7 +327,7 @@ Details (Englisch): [docs/debug-interface.md](docs/debug-interface.md).
 
 Neben den SWD-Pads befinden sich zwei Pads mit der Beschriftung `TX` und `RX` (**Visually confirmed**). Beim EFR32MG24 lassen sich USART-/EUSART-Signale auf nahezu jeden GPIO legen; die Pins lassen sich daher nicht aus dem Datenblatt ableiten, die Funktion ist eine **Hypothesis**.
 
-Geplant ist zunächst ein passives Vorgehen: Ruhepegel an `TX` messen, dann mit einem Logikanalysator beim Einschalten und bei Tastendrücken aufzeichnen, die Baudrate bestimmen und erst danach einen 3,3-V-tauglichen USB-UART-Adapter anschließen (TX/RX gekreuzt, gemeinsame Masse, keine Versorgung). Ob die Serien-Firmware ein Boot-Log ausgibt, eine Kommandozeile bietet oder ob im Gecko Bootloader eine UART-Schnittstelle aktiv ist, ist **Not yet tested**.
+Beim [passiven UART-Test](docs/debug-interface.md#receive-only-check) keine Ausgabe bei 115200 Baud. Ein Signalmitschnitt steht aus.
 
 ## 11. I²C-Kommunikation
 
@@ -340,10 +341,10 @@ Die Machbarkeit hängt von noch offenen Ergebnissen ab:
 
 | Voraussetzung | Status |
 |---|---|
-| SWD über die identifizierten Pads erreichbar | Not yet tested |
-| Zustand der Debug-Sperre (offen / Standard-Lock / Secure-Lock / permanent) | Not yet tested |
+| SWD über die identifizierten Pads erreichbar | Measured an einem Exemplar |
+| Zustand der Debug-Sperre | Hardware-Sperre aktiv; Secure Debug aktiviert; Device Erase deaktiviert |
 | Secure Boot (RTSL) aktiv, und mit welchem Schlüssel | Not yet tested |
-| Original-Firmware auslesbar und gesichert | Not yet tested |
+| Original-Firmware auslesbar und gesichert | CPU-Zugriff gesperrt; kein Backup |
 | Motorsteuerung, Endlagen-/Stromerkennung und Ventilkalibrierung verstanden | Not yet tested |
 | Displayprotokoll verstanden | Not yet tested |
 
@@ -360,14 +361,14 @@ Einschränkungen: Ist Secure Boot mit einem IKEA-Schlüssel aktiv, startet unsig
 | # | Untersuchung | Status |
 |---|---|---|
 | 1 | Elektrische Verifikation der SWD-Testpunkte (Durchgang Pad ↔ SoC-Pin) | In Arbeit – GND bestätigt, keine Kurzschlüsse gegen GND |
-| 2 | Messung der tatsächlichen Logikspannung (VCC_MCU, IOVDD, 3.3V-Pad) | Für die Hauptplatine erledigt: 3,3-V-Logik, RST 1,8 V; `3.3V`-Pad der Displayplatine noch nicht gemessen |
-| 3 | Analyse der UART-Boot-Ausgaben | Geplant |
+| 2 | Messung der tatsächlichen Logikspannung (VCC_MCU, IOVDD, 3.3V-Pad) | Hauptplatine 3,3 V, RST 1,8 V, Display 3,335 V; IOVDD-Verbindung ungeprüft |
+| 3 | Analyse der UART-Boot-Ausgaben | Keine Terminalausgabe; Signalmitschnitt steht aus |
 | 4 | ESP32 als CMSIS-DAP-Debugger | Debugger eingerichtet, ohne Zielgerät geprüft |
-| 5 | Verbindung mittels OpenOCD (Build aus master, `target/silabs/xg24.cfg`) | Geplant |
-| 6 | Identifikation des Debug-Port-Status (DAP-IDCODE, AP-Zugriff) | Geplant |
+| 5 | Verbindung mittels OpenOCD (Build aus master, `target/silabs/xg24.cfg`) | USB-CMSIS-DAP getestet |
+| 6 | Identifikation des Debug-Port-Status (DAP-IDCODE, AP-Zugriff) | `0x6ba02477`; DCI antwortete, CPU-Zugriff fehlgeschlagen |
 | 7 | Untersuchung der Secure-Boot-Konfiguration (nur lesend) | Geplant |
-| 8 | Untersuchung des Debug-Lock-Status (nur lesend) | Geplant |
-| 9 | Sicherung der Original-Firmware, sofern technisch möglich | Geplant |
+| 8 | Untersuchung des Debug-Lock-Status (nur lesend) | Hardware-Sperre bei einem Exemplar aktiv |
+| 9 | Sicherung der Original-Firmware, sofern technisch möglich | Durch Debug-Sperre blockiert |
 | 10 | Analyse des Bootloaders | Geplant |
 | 11 | Analyse der I²C-/Zweidraht-Displaykommunikation | Geplant |
 | 12 | Analyse der Motorsteuerung | Geplant |
@@ -390,7 +391,7 @@ Einschränkungen: Ist Secure Boot mit einem IKEA-Schlüssel aktiv, startet unsig
 - Wie ist die Pinbelegung des 6-adrigen Flachbandkabels, und welches Pad liegt auf der Displayplatine darunter verborgen?
 - Ist der Displaybus echtes I²C oder das „Quasi-SPI“-Protokoll des SM16020T?
 - Welche Hardware-Version meldet das Exemplar über Matter (Basic Information Cluster)? Wie hängt sie mit den `V2.0`-Platinen zusammen?
-- Woraus wird die `3.3V`-Schiene versorgt – aus dem Wandler um L1/U1?
+- Ist L1 mit U1 `SW` und `VIN` verbunden?
 
 ## 15. Mitwirkung durch die Community
 

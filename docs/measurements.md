@@ -56,12 +56,42 @@ Values as read from the meter (one decimal place). The red LED indicates a state
 - Logic level on `CLK`, `DIO`, `TX`, `RX` is 3.3 V: a 3.3 V probe (ESP32, J-Link with VTref = 3.3 V) needs no level shifter on these lines.
 - `RST` idles at about 1.8 V. **Do not drive it with a 3.3 V push-pull output.** Leave it unconnected for the first SWD test (OpenOCD can use a software reset), or pull it low only through an open-drain stage.
 
+## Display rail and test pads
+
+### DC voltages
+
+Multimeter in V DC, bench supply on `BAT+` / `BAT−`; voltages relative to `BAT−`.
+
+| Point | Power-up | Idle | Button press |
+|---|---|---|---|
+| Display `3.3V` | – | 3.335 V | No change visible |
+| `Power_EN` | ≈ 3.3 V for ≈ 1 s, then 0 V | 0 V | 0 V |
+| `K1`, `K2` | 3.3 V | 3.3 V | 3.3 V |
+
+With `BAT+` at 3.0 V, main PCB pad 5 `VCC_MCU?` measured 3.3 V. Short transitions may not register on the meter.
+
+### Resistance
+
+Board unpowered; display connected. PCBite probes, shorted reference 0–0.1 Ω.
+
+| Points | Measured |
+|---|---|
+| `K1` ↔ `K2` | 20 kΩ |
+| `K1` or `K2` ↔ display `3.3V` | 10 kΩ each |
+| Main PCB pad 5 ↔ display `3.3V` | 0 Ω |
+| Main PCB pad 5 ↔ U1 pin 1 (`VOUT`) | 0 Ω |
+| `K1` or `K2` ↔ Q6/Q8/Q9 | Single lead: ≈ 6–9 MΩ; paired leads: ≈ 100 kΩ initially, then ≈ 6 MΩ falling to ≈ 1 MΩ |
+| `Power_EN` ↔ Q6/Q8/Q9 | Single lead: ≈ 10 MΩ; paired leads: ≈ 2.6 MΩ each |
+
+U1 `VOUT`, pad 5 and display `3.3V` share a rail. Separate 10 kΩ pull-ups on `K1` and `K2` are a **Hypothesis**; the pad functions are unknown. No low-resistance path from `K1`, `K2` or `Power_EN` to Q6/Q8/Q9 was measured.
+
 ## Pending
 
 | Step | Measurement | Status |
 |---|---|---|
 | M4 | Continuity pad ↔ SoC pin (CLK ↔ PA01 pin 27, DIO ↔ PA02 pin 28, RST ↔ RESETn pin 13) | Planned |
-| M4b | `VCC_MCU?` with weaker cells (e.g. 2 × NiMH ≈ 2.4 V) to see whether the rail is regulated | Planned |
-| SWD | First read-only SWD connection with the ESP32 probe (GND, CLK, DIO only) | Next |
+| SWD | Repeat the [USB SWD check](debug-interface.md#usb-swd-result) with verified target supply | Planned |
 | M5 | Ribbon cable pin order CON1 ↔ CON2 and display pads | Planned |
 | M6 | Logic-analyser capture of TX/RX and the display bus | Planned |
+| L1 | Trace to U1 `SW` and `VIN`; continuity does not distinguish the coil ends | Deferred |
+| SW1 | Resistance across switch contacts, released and pressed | Planned |

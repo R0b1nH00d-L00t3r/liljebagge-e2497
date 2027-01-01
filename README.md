@@ -180,7 +180,8 @@ Block placement is schematic. Dashed connections are assumptions; no traces have
 |---|---|---|
 | M1 | 2-pin connector with red/black wires into the drive unit; probably the valve motor | Connector visually confirmed; motor = hypothesis |
 | L1 | Power inductor, marking `2R2` | Visually confirmed |
-| U1 | 8-pin IC next to L1; together with L1 probably a DC-DC (boost) converter | Hypothesis |
+| U1 | 6-pin IC next to L1, `LP6261A FN1A3`; adjustable boost converter | Datasheet verified |
+| U3 | 6-pin IC above L1, `TFDg44`; function unknown | Marking visually confirmed |
 | U5, Q1, Q2, Q6, Q8, Q9 | Small 3-pin devices; Q6/Q8/Q9 in a group, possibly a motor driver stage | Hypothesis |
 | White 2-pin part (22) | Top edge of the rear side; lights red when the board is powered without the display PCB – an LED | LED **Measured** (observed lit); meaning of the red state unknown |
 | BA+ / BA– | Battery spring contacts | Visually confirmed |
@@ -285,7 +286,7 @@ All labels below are **Visually confirmed** from the photographs. Function assig
 | # | Label | Presumed function |
 |---|---|---|
 | 4 | `GND` | Ground |
-| 5 | `3.3V` | Display supply (nominal 3.3 V – not measured) |
+| 5 | `3.3V` | Display supply, 3.335 V ([Measured](docs/measurements.md#display-rail-and-test-pads)) |
 | 6 | hidden | Unknown; label covered by the ribbon cable |
 | 7 | `I2C_SCL` | Clock line of the SM16020T interface |
 | 8 | `I2C_SDA` | Data line of the SM16020T interface |
@@ -306,7 +307,7 @@ The pads `CLK`, `DIO`, `RST` and `GND` match the SWD signal set of the EFR32MG24
 
 <p align="center"><a href="diagrams/esp32-cmsis-dap-openocd.svg"><img src="diagrams/esp32-cmsis-dap-openocd.svg" alt="ESP32 CMSIS-DAP and OpenOCD wiring" width="900"></a></p>
 
-**Probe status:** an ESP32 has been flashed with this firmware and OpenOCD (elaphureLink build v0.4.0, which includes `target/silabs/xg24.cfg`) connects to it over Wi-Fi without a usbip driver. The connection to the thermostat is **not yet tested**. Details: [docs/debug-interface.md](docs/debug-interface.md#probe-setup-in-use-verified-without-target).
+**Probe status:** ESP32 tested over Wi-Fi without a target. USB CMSIS-DAP reached SWD and DCI on one thermostat; CPU access was locked. See the [USB SWD result](docs/debug-interface.md#usb-swd-result).
 
 OpenOCD 0.12.0 (the latest release) does not support Series 2 flash. Upstream OpenOCD master gained Silicon Labs Series 2 support in January/February 2026, including `tcl/target/silabs/xg24.cfg`; a build from master is required. Simplicity Commander, the vendor tool for security status and OTP read-out, works with J-Link probes only.
 
@@ -314,7 +315,7 @@ OpenOCD 0.12.0 (the latest release) does not support Series 2 flash. Upstream Op
 
 1. Measure first (batteries inserted, nothing connected): voltage of `VCC_MCU?`, `CLK`, `DIO`, `RST`, `TX`, `RX` against `GND`. On the examined sample: 3.3 V logic, `RST` at 1.8 V ([measurement log](docs/measurements.md)).
 2. Connect GND first, then SWCLK and SWDIO. Leave `RST` unconnected at first – it idles at 1.8 V and must not be driven with 3.3 V. Never connect a supply output of the probe.
-3. Read only: identify the debug port, read device information and Secure Engine status (`commander device info`, `commander security status`, or OpenOCD `dap info` and `silabs_s2_dci_read_se_status`).
+3. Power the target before starting OpenOCD. Read the [Secure Engine status](docs/debug-interface.md#first-session--read-only) without writing to the device.
 4. Document the result before doing anything else.
 
 > [!CAUTION]
@@ -326,7 +327,7 @@ Details: [docs/debug-interface.md](docs/debug-interface.md).
 
 Two pads labelled `TX` and `RX` sit next to the SWD pads (**Visually confirmed**). On the EFR32MG24, USART/EUSART signals can be routed to almost any GPIO, so the pins cannot be inferred from the data sheet; the function is a **Hypothesis**.
 
-Planned, passive first: measure the idle level of `TX`, then record it with a logic analyser during power-up and button presses, determine the baud rate, and only then connect a 3.3 V-tolerant USB-UART adapter (TX/RX crossed, GND common, no supply). Whether production firmware prints a boot log, offers a CLI, or whether the Gecko Bootloader has a UART interface enabled is **Not yet tested**.
+A [receive-only check](docs/debug-interface.md#receive-only-check) showed no output at 115200 baud. Signal capture is still pending.
 
 ## 11. I²C communication
 
@@ -340,10 +341,10 @@ Feasibility depends on findings that are still open:
 
 | Prerequisite | Status |
 |---|---|
-| SWD reachable on the identified pads | Not yet tested |
-| Debug lock state (open / standard lock / secure lock / permanent lock) | Not yet tested |
+| SWD reachable on the identified pads | Measured on one sample |
+| Debug lock state | Hardware lock active; Secure Debug enabled; Device Erase disabled |
 | Secure boot (RTSL) enabled and with which key | Not yet tested |
-| Original firmware readable and backed up | Not yet tested |
+| Original firmware readable and backed up | CPU access locked; no backup |
 | Motor control, end-stop / current sensing and valve calibration understood | Not yet tested |
 | Display protocol understood | Not yet tested |
 
@@ -360,14 +361,14 @@ Constraints: if secure boot is enabled with IKEA's key, unsigned firmware will n
 | # | Investigation | Status |
 |---|---|---|
 | 1 | Electrical verification of the SWD test pads (continuity pad ↔ SoC pin) | In progress – GND confirmed, no shorts to GND |
-| 2 | Measurement of the actual logic voltage (VCC_MCU, IOVDD, 3.3V pad) | Done for the main PCB: 3.3 V logic, RST 1.8 V; display `3.3V` pad not yet measured |
-| 3 | Analysis of UART boot output | Planned |
+| 2 | Measurement of the actual logic voltage (VCC_MCU, IOVDD, 3.3V pad) | Main PCB 3.3 V, RST 1.8 V, display 3.335 V; IOVDD connection unverified |
+| 3 | Analysis of UART boot output | No terminal output; signal capture pending |
 | 4 | ESP32 as CMSIS-DAP debugger | Probe set up and verified without target |
-| 5 | Connection with OpenOCD (master build, `target/silabs/xg24.cfg`) | Planned |
-| 6 | Identification of the debug-port state (DAP IDCODE, AP access) | Planned |
+| 5 | Connection with OpenOCD (master build, `target/silabs/xg24.cfg`) | USB CMSIS-DAP tested |
+| 6 | Identification of the debug-port state (DAP IDCODE, AP access) | `0x6ba02477`; DCI responded, CPU access failed |
 | 7 | Investigation of the secure-boot configuration (read-only) | Planned |
-| 8 | Investigation of the debug-lock state (read-only) | Planned |
-| 9 | Backup of the original firmware, if technically possible | Planned |
+| 8 | Investigation of the debug-lock state (read-only) | Hardware lock active on one sample |
+| 9 | Backup of the original firmware, if technically possible | Blocked by debug lock |
 | 10 | Analysis of the bootloader | Planned |
 | 11 | Analysis of the I²C / two-wire display communication | Planned |
 | 12 | Analysis of the motor control | Planned |
@@ -390,7 +391,7 @@ Constraints: if secure boot is enabled with IKEA's key, unsigned firmware will n
 - What is the pin order of the 6-conductor ribbon cable, and which pad is hidden under it on the display PCB?
 - Is the display bus genuine I²C or the SM16020T "quasi-SPI" protocol?
 - Which hardware version does the sample report over Matter (Basic Information cluster)? How does it relate to the `V2.0` boards?
-- What supplies the `3.3V` rail – the converter around L1/U1?
+- Does L1 connect to U1 `SW` and `VIN`?
 
 ## 15. Community contributions
 

@@ -40,8 +40,8 @@ Photo: [06-main-pcb-bottom-test-points.jpg](../images/original/06-main-pcb-botto
 | Designator | Marking / appearance | Interpretation | Status |
 |---|---|---|---|
 | L1 | Shielded power inductor, `2R2` | 2.2 µH by the usual inductance code | Marking visually confirmed; value = Hypothesis |
-| U1 | 8-pin IC next to L1 | DC-DC (boost) converter controller | Hypothesis |
-| (designator illegible) | 6-pin IC at the upper left | Unknown (regulator, supervisor or driver) | Hypothesis |
+| U1 | 6-pin IC next to L1, `LP6261A FN1A3` | LP6261AB6F adjustable boost converter ([data sheet](https://atta.szlcsc.com/upload/public/pdf/source/20200421/C517067_A4DDA39A62F69CF991F41F2C82BEA114.pdf)) | Datasheet verified; [VOUT to 3.3 V measured](measurements.md#display-rail-and-test-pads) |
+| U3 | 6-pin IC above L1, `TFDg44` | Unknown | Marking visually confirmed |
 | U5 | 3-pin package at the board centre | Unknown (regulator, sensor or transistor) | Hypothesis |
 | Q1, Q2 | 3-pin packages | Switching transistors | Hypothesis |
 | Q6, Q8, Q9 | Three 3-pin packages in a row | Possibly part of the motor driver | Hypothesis |
@@ -50,6 +50,8 @@ Photo: [06-main-pcb-bottom-test-points.jpg](../images/original/06-main-pcb-botto
 | White 2-pin part | Upper edge | LED; lights red when the board is powered without the display PCB ([measurement log](measurements.md#m3--dc-voltages-powered)) | LED observed; meaning of red unknown |
 | BA+ / BA– | Spring battery contacts | Battery connection | Visually confirmed |
 | Silkscreen circle | Large circle around the board centre | Keep-out or mechanical outline | Hypothesis |
+
+Callout 19 in the annotated photo should read 6-pin, not 8-pin.
 
 The IKEA product page lists a light guide and light shields among the housing materials, which is consistent with an indicator LED but does not prove it.
 

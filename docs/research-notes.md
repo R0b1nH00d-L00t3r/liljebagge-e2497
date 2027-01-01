@@ -38,10 +38,10 @@ Status as of 13 December 2026.
 | Logic level 3.3 V on CLK/DIO/TX/RX; RST idles at 1.8 V; BAT+ and VCC_MCU? both 3.3 V | Measured | [Measurement log](measurements.md) M3 |
 | White 2-pin part is an LED (lights red without display PCB) | Measured (observed) | [Measurement log](measurements.md) M3 |
 | CLK/DIO/RST = SWD | Hypothesis | Labels + data sheet; continuity pad ↔ SoC pin not yet tested |
-| TX/RX = UART | Hypothesis | Labels; not yet tested |
+| TX/RX = UART | Hypothesis | [Receive-only check](debug-interface.md#receive-only-check): no terminal output |
 | M1 = valve motor | Hypothesis | Two-wire cable into the drive unit |
-| L1/U1 = boost converter | Hypothesis | Component types |
-| Debug lock / secure boot state | Not yet tested | – |
+| U1 = boost converter; VOUT on 3.3 V rail | Datasheet verified / Measured | [Hardware notes](hardware.md#main-pcb--bottom-side) · [Measurement log](measurements.md#display-rail-and-test-pads) |
+| Debug lock enabled; Secure Boot unknown | Measured / Not yet tested | [USB SWD result](debug-interface.md#usb-swd-result) |
 | Upstream OpenOCD master supports xG24 | Source verified | `tcl/target/silabs/xg24.cfg`, `series2.cfg` in openocd-org/openocd master |
 | Latest OpenOCD release is 0.12.0 | Source verified | openocd-org/openocd tags |
 
