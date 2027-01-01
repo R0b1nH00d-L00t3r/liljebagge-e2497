@@ -3,7 +3,7 @@
 [← Back to README](../README.md)
 
 > [!IMPORTANT]
-> Nothing on this page has been carried out yet. It is the measurement and connection plan. All pad functions are hypotheses derived from silkscreen labels.
+> Pad-to-SoC continuity is still unverified. See the [measurement log](measurements.md) for electrical checks.
 
 ## 1. Measurement plan before any connection
 
@@ -14,7 +14,7 @@ Equipment: multimeter, logic analyser (≥ 8 channels, 24 MHz or better), fine p
 | M1 | Batteries removed | Continuity `GND` pad ↔ `BAT-` ↔ battery minus contact | Common ground |
 | M2 | Batteries removed | Continuity `CLK` ↔ U4 pin 27 (PA01), `DIO` ↔ pin 28 (PA02), `RST` ↔ pin 13 | Direct connection or series resistor |
 | M3 | Batteries removed | Continuity of each FFC conductor CON1 n ↔ CON2 n and to the display pads | Pin order of the cable |
-| M4 | Batteries inserted | DC voltage of `VCC_MCU?`, `3.3V` (display), `BAT+` against `GND` | Battery voltage or regulated rail – main PCB done, see [measurements.md](measurements.md) |
+| M4 | Powered | DC voltage of `VCC_MCU?`, display `3.3V` and `BAT+` | [Measured](measurements.md#display-rail-and-test-pads) |
 | M5 | Batteries inserted | Idle level of `CLK`, `DIO`, `RST`, `TX`, `RX` | Done: CLK ≈ 0 V, DIO/TX/RX 3.3 V, RST 1.8 V |
 | M6 | Batteries inserted | Logic analyser on `TX`, `RX` during power-up and button presses | Boot log or silence |
 | M7 | Batteries inserted | Logic analyser on display `I2C_SCL` / `I2C_SDA` during display changes | Two-wire frames to the SM16020T |
@@ -45,9 +45,9 @@ Diagrams: [swd-pinout.svg](../diagrams/swd-pinout.svg) · [jlink-connection.svg]
 | ESP32-S2 / ESP32-S3 with [esp-usb-bridge](https://github.com/espressif/esp-usb-bridge) | OpenOCD | USB CMSIS-DAP (bulk). SWD pins configurable via menuconfig. |
 | Any CMSIS-DAP probe | OpenOCD (master) / pyOCD | DAP-level access works with OpenOCD 0.12.0; Series 2 flash support only in master. |
 
-### Probe setup in use (verified without target)
+### ESP32 probe setup (verified without target)
 
-The project's probe is a classic ESP32 (ESP32-D0WDQ6) running [wireless-esp8266-dap](https://github.com/windowsair/wireless-esp8266-dap) v0.5.0, built with ESP-IDF v6.1 and the local Wi-Fi credentials. It connects to the host over Wi-Fi; the host uses the Windows build of [openocd-elaphurelink](https://github.com/windowsair/openocd-elaphurelink) v0.4.0 (OpenOCD `0.12.0+dev`), which talks to the probe directly and needs no usbip driver.
+The ESP32 Wi-Fi probe (ESP32-D0WDQ6) runs [wireless-esp8266-dap](https://github.com/windowsair/wireless-esp8266-dap) v0.5.0, built with ESP-IDF v6.1. [openocd-elaphurelink](https://github.com/windowsair/openocd-elaphurelink) v0.4.0 connects without usbip.
 
 | Check | Result |
 |---|---|
@@ -81,15 +81,28 @@ commander security status
 commander security readconfig
 ```
 
-OpenOCD with the ESP32 probe (illustrative, untested on this device; with a USB CMSIS-DAP probe use `interface/cmsis-dap.cfg` instead):
+USB CMSIS-DAP: power the target before starting OpenOCD; leave `RST` disconnected.
 
 ```
-openocd -f interface/elaphurelink.cfg -c "transport select swd" -f target/silabs/xg24.cfg \
-        -c "adapter speed 500" -c "init" -c "dap info" \
-        -c "silabs_s2_dci_read_se_status" -c "shutdown"
+openocd -f interface/cmsis-dap.cfg -c "transport select swd" -f target/silabs/xg24.cfg
 ```
 
-What to record: DP IDCODE, whether the AHB-AP (AP 0) responds, the Secure Engine status (debug lock, device erase enabled, secure debug enabled, secure boot enabled, tamper state), and the SE firmware version.
+If the startup log has no `DCI SESTATUS response`, connect from a second terminal (`telnet 127.0.0.1 4444`) and run `silabs_s2_dci_read_se_status` at the OpenOCD prompt.
+
+### USB SWD result
+
+One sample, `CMSIS-DAP_CZ` firmware 1.0, OpenOCD `0.12.0+dev-03000-g3afb6b912-dirty`, 1000 kHz. Target supply voltage was not verified at startup.
+
+| Check | Measured |
+|---|---|
+| SWD debug port | `DPIDR 0x6ba02477` (DPv2) |
+| Secure Engine DCI | Responded |
+| CPU access | Read at `0xe000ed00` failed; no flash dump |
+| Debug lock | Enabled (configuration and hardware) |
+| Secure Debug | Enabled |
+| Device Erase | Disabled |
+
+Do not follow the generic erase prompt. Secure Boot, tamper state and SE firmware version were not reported.
 
 ### Lock states on Series 2 (from Silicon Labs "Series 2 and Series 3 Secure Debug")
 
@@ -116,12 +129,12 @@ Per Silicon Labs, Erase Device does not erase the USERDATA page or the provision
 
 | Pad | Assumed direction | Status |
 |---|---|---|
-| `TX` | SoC → adapter | Hypothesis |
-| `RX` | Adapter → SoC | Hypothesis |
+| `TX` (pad 6) | SoC → adapter | Hypothesis; 3.3 V idle measured in [M3](measurements.md#m3--dc-voltages-powered) |
+| `RX` (pad 7) | Adapter → SoC | Hypothesis; 3.3 V idle measured in M3 |
 
-Plan: (1) measure idle level (M5); (2) capture with a logic analyser at 1–4 MS/s during reset and button presses; (3) derive the baud rate from the shortest bit time; (4) only then attach a USB-UART adapter at the measured logic level – adapter TX to pad `RX`, adapter RX to pad `TX`, GND common, no supply connection. Do not send data to the device before the passive capture is understood.
+### Receive-only check
 
-Possible findings: an application log or command line (the Matter SDK provides an optional shell; whether it is enabled in production firmware is unknown), a Gecko Bootloader UART XMODEM interface (only if configured), or nothing.
+`picocom` at 115200 baud showed no output during a power cycle or button presses. Signal activity and baud rate remain unverified; capture `TX` directly with a logic analyser.
 
 ## 4. Display bus (`I2C_SCL` / `I2C_SDA`)
 
